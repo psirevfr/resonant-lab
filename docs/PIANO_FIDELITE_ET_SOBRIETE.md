@@ -25,7 +25,7 @@ La topologie proposée « quelques sinusoïdes → saturation → filtres → AD
 
 Il faut séparer deux exigences :
 
-1. **Modèle de synthèse transférable à d’autres notes** : le score actuel ne permet pas de revendiquer 5 %. La piste à poursuivre est un modèle compact identifiable (partiels inharmoniques avec décroissances par groupes, enveloppe d’attaque et bruit coloré), puis une validation sur plusieurs notes et frappes. Un modèle à 40 modes est aujourd’hui le meilleur point de comparaison, pas le résultat final.
+1. **Modèle de synthèse transférable à d’autres notes** : le score actuel ne permet pas de revendiquer 5 %. La piste à poursuivre est un modèle compact identifiable (partiels inharmoniques avec décroissances par groupes, enveloppe d’attaque et bruit coloré), puis une validation sur plusieurs notes et frappes. Le tableau à 40 modes est une référence historique mesurée à 44,1 kHz ; les résultats plus récents pour le patch fourni sont détaillés dans la section suivante.
 2. **Rejouer très fidèlement exactement cet extrait** : une mémoire/lecteur PCM atteint déjà la cible de comparaison, mais c’est une lecture de référence. Elle ne démontre ni l’identification du piano, ni la synthèse de notes absentes de l’enregistrement. Elle doit apparaître, si elle est intégrée, comme un chemin séparé et étiqueté « échantillon », jamais comme un modèle appris.
 
 Le décompte « blocs physiques dépliés » vient du modèle de complexité du logiciel (chaque mode représente un oscillateur et une enveloppe). Il ne mesure ni le prix ni la consommation électrique. Une réalisation numérique regroupée dans un microcontrôleur peut employer un seul circuit physique tout en calculant de nombreux modes internes ; une réalisation analogique de filtres résonants demande des cellules supplémentaires. Aucun coût ni watt n’a été mesuré ici.
@@ -44,6 +44,24 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 Le rapport du second enregistrement est disponible dans `docs/piano2-sobriety-benchmark.json`.
 
 Le script ne copie aucun échantillon audio dans le rapport. Il enregistre l’empreinte SHA-256 du segment mono, les métriques par candidat, le nombre de sources, le nombre de blocs, les durées, les versions Python et la contre-épreuve PCM 16 bits clairement exclue du classement des synthèses. `--full-rate-refinement` active l’affinage de la chaîne à neuf sources, qui a montré un coût élevé sans gain sur cet essai. Il ne reproduit pas l’essai séparé d’ajustement conjoint des 40 modes décrit dans le tableau.
+
+## Affinage du patch resonant.monpatch
+
+La source originale est conservée. Le contrôle utilise les **3 premières secondes mono de piano2.wav à 48 kHz** et la fonction Objective du moteur, sans réajuster l’alignement ni changer ses poids. Le patch source obtient **13.14 %**.
+
+| Variante | Modes amortis | Blocs dépliés | Erreur pondérée | Erreur temporelle | Usage |
+|---|---:|---:|---:|---:|---|
+| Patch fourni | 39 | 85 | 13.14 % | 18.48 % | Source intacte |
+| Fidélité détaillée | 52 | 112 | 7.05 % | 11.90 % | Meilleure mesure de cette passe |
+| Compromis compact | 32 | 72 | 7.40 % | 12.44 % | 13 blocs de moins que la source |
+
+La variante détaillée ajoute des résonances estimées dans le résidu autour de la fondamentale et optimise ensuite les modes dominants. Le compromis compact retire **18 modes** par ablation gloutonne, puis réajuste les trois modes les plus énergétiques avec Powell, L-BFGS-B et l’évolution différentielle. L-BFGS-B gagne seulement **0,0025 point de pourcentage** dans cette dernière comparaison. Le retrait individuel suivant du modèle compact dépasse 7,50 % ; cela ne prouve pas un minimum global.
+
+**Le seuil de 5 % n’est pas atteint** : le meilleur score mesuré est 7,05 %. Le score est une erreur numérique pondérée et ne garantit ni ressemblance perceptive, ni résultat équivalent sur une autre note. Le benchmark antérieur à neuf sources avec saturation et filtres a obtenu 61,6 % sur piano2.wav à 44,1 kHz ; sa fréquence d’échantillonnage diffère de la validation présente à 48 kHz.
+
+Les deux candidats enregistrés sont examples/piano2-impact-body-detailed.monpatch et examples/piano2-impact-body-compact.monpatch. Le dépliage modal en oscillateur + enveloppe a été rerendu : la sortie reste finie et l’écart maximal est respectivement 6.99e-14 et 8.33e-14. Les mesures, paramètres de validation, empreintes et limites sont dans docs/piano2-impact-optimization-validation.json. Aucun WAV ni secret n’y est stocké.
+
+Cette expérience est conservée comme **référence locale** (patchs + métriques), consultable lors d’une prochaine comparaison. Le générateur du site ne la réutilise pas automatiquement. Elle n’est pas versée à la mémoire collective : celle-ci enregistre actuellement, après consentement, des profils, pistes et récompenses, pas le patch complet ni le WAV. Le nombre de blocs est une convention de dépliage DSP ; il ne valide pas un schéma électronique réel, un prix ou une consommation.
 
 ## Limites de validation
 

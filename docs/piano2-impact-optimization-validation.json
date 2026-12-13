@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "measurement_date": "2026-12-13",
+  "target": {
+    "file": "../piano2.wav",
+    "sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+    "sample_rate": 48000,
+    "channels": "mono excerpt",
+    "selection_start_seconds": 0.0,
+    "duration_seconds": 3.0,
+    "samples": 144000
+  },
+  "input_patch": {
+    "file": "../resonant.monpatch",
+    "sha256": "bed2a33e3922b4dfef67a914e1d046bc5e3fcbcccbe456ed3a20c3132dacf2c1",
+    "name": "39 modes / détaillés · attaque ajustée + impact",
+    "physical_blocks": 85,
+    "metrics": {
+      "time": 0.18480536230941877,
+      "spectral": 0.140842401825991,
+      "spectrogram": 0.1374789993178708,
+      "envelope": 0.06110145451270708,
+      "attack": 0.13064583313554218,
+      "total": 0.1314058502457333
+    }
+  },
+  "objective": {
+    "implementation": "backend/lab/metrics.py Objective",
+    "weights": {
+      "time": 0.1,
+      "spectral": 0.25,
+      "spectrogram": 0.5,
+      "envelope": 0.15,
+      "attack": 0.25
+    },
+    "normalization": "sum(weight × relative L2 error)/sum(weights)",
+    "terms": [
+      "waveform",
+      "magnitude spectrum",
+      "STFT magnitude spectrogram",
+      "envelope",
+      "attack STFT"
+    ],
+    "meaning": "dimensionless aligned-signal error; not perceptual similarity or analog-circuit accuracy"
+  },
+  "candidates": {
+    "detailed": {
+      "name": "Piano2 · détaillé · 52 modes + impact",
+      "file": "examples/piano2-impact-body-detailed.monpatch",
+      "sha256": "ca999334cd4b471dde581d19f5709c3db47619556a54e18c78f3485f93c4b93a",
+      "graph_nodes": 60,
+      "modal_sources": 52,
+      "noise_sources": 1,
+      "physical_blocks": 112,
+      "metrics": {
+        "time": 0.11897710818859678,
+        "spectral": 0.07708766586119108,
+        "spectrogram": 0.07093736626357038,
+        "envelope": 0.04422729441105284,
+        "attack": 0.05954671353376495,
+        "total": 0.07052726636883344
+      },
+      "render_finite": true,
+      "expanded_graph_nodes": 112,
+      "expanded_physical_blocks": 112,
+      "expanded_max_absolute_difference": 6.98885394001536e-14
+    },
+    "compact": {
+      "name": "Piano2 · compact · 32 modes + impact",
+      "file": "examples/piano2-impact-body-compact.monpatch",
+      "sha256": "51dd7d1c49d4302724fd213f93054682d6c0751f8127b3777bf2cb9bafc71553",
+      "graph_nodes": 40,
+      "modal_sources": 32,
+      "noise_sources": 1,
+      "physical_blocks": 72,
+      "metrics": {
+        "time": 0.12442757282745928,
+        "spectral": 0.08078196904981835,
+        "spectrogram": 0.07432167083898925,
+        "envelope": 0.044579112468144236,
+        "attack": 0.06425166783156344,
+        "total": 0.0740390950342461
+      },
+      "render_finite": true,
+      "expanded_graph_nodes": 72,
+      "expanded_physical_blocks": 72,
+      "expanded_max_absolute_difference": 8.328060463469455e-14
+    }
+  },
+  "search": {
+    "detailed_history": [
+      {
+        "stage": "48 modes + impact, after low mode and impact refinements",
+        "score": 0.08053776071427843,
+        "physical_blocks": 104
+      },
+      {
+        "stage": "two residual string modes, amplitudes/phases fitted against full residual",
+        "score": 0.07143983694275545,
+        "modes": 50,
+        "physical_blocks": 108
+      },
+      {
+        "stage": "two additional candidate modes, then dominant frequency/decay refinement",
+        "score": 0.07052726636883344,
+        "modes": 52,
+        "physical_blocks": 112
+      }
+    ],
+    "compact_history": {
+      "start_score": 0.07143983694275545,
+      "start_modes": 50,
+      "start_blocks": 108,
+      "greedy_removals": 18,
+      "refined_score": 0.0740390950342461,
+      "final_modes": 32,
+      "final_blocks": 72,
+      "next_best_single_removal": {
+        "mode": "body-mode-5",
+        "score": 0.07500896481654845,
+        "physical_blocks": 70
+      },
+      "threshold_used_before_refinement": 0.075,
+      "global_minimum_proven": false
+    },
+    "final_three_solver_comparison": {
+      "model": "compact, 32 modes",
+      "parameters": "frequency/amplitude/phase/tau on the three highest-amplitude modes",
+      "before": 0.07406363864594825,
+      "after": 0.0740390950342461,
+      "seconds": 38.931,
+      "methods": [
+        {
+          "method": "Powell",
+          "score": 0.07406363864594825,
+          "evaluations": 179,
+          "iterations": 1
+        },
+        {
+          "method": "L-BFGS-B",
+          "score": 0.0740390950342461,
+          "evaluations": 181,
+          "iterations": 7
+        },
+        {
+          "method": "differential_evolution",
+          "score": 0.07406363864594825,
+          "evaluations": 181,
+          "iterations": 3
+        }
+      ]
+    }
+  },
+  "target_error": 0.05,
+  "target_reached": false,
+  "limits": [
+    "one note near 440 Hz, one three-second excerpt, one velocity and one recording",
+    "no generalization to the full keyboard, other pianos or repeated strikes established",
+    "block count is the software oscillator+envelope expansion convention, not a physical bill of materials, power or cost",
+    "no measured analog breadboard implementation",
+    "the site collective learner stores consented profile/strategy/reward observations, not this full patch or private WAV; this experiment is retained locally as a versioned patch/report, not uploaded"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  }
+}
