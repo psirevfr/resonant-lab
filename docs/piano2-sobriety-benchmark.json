@@ -1,0 +1,97 @@
+{
+  "benchmark": "resonant-piano-source-budget-v1",
+  "commit": "2398f51",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.14",
+  "input": {
+    "filename": "piano2.wav",
+    "sha256_mono_excerpt": "903d4a29c3a6fae191719de6352f312911ac9082f163b33f0e51d6b94f95b39e",
+    "duration_seconds": 3.0,
+    "sample_rate": 44100,
+    "f0_estimate_hz": 438.8027007505295,
+    "identified_partials": 21,
+    "sine_source_limit": 9
+  },
+  "weights": {
+    "time": 0.1,
+    "spectral": 0.25,
+    "spectrogram": 0.5,
+    "envelope": 0.15,
+    "attack": 0.25
+  },
+  "target_weighted_error": 0.05,
+  "analysis_seconds": 0.3327239169739187,
+  "processing_search": {
+    "evaluations_budget": 100,
+    "analysis_rate": 11025.0,
+    "sources": 9,
+    "architecture": "9 sources · sinus → saturation ×4 → passe-bas → enveloppe",
+    "search_seconds": 0.9228180421050638,
+    "full_rate_refinement_seconds": 0.0,
+    "full_rate_refinement_calls": 0,
+    "seed_error": 0.8969428852717135,
+    "fitted_error": 0.6186743002610212,
+    "impact_search_seconds": 0.23542633396573365
+  },
+  "procedural_candidates": [
+    {
+      "name": "9 modes amortis",
+      "seconds": 0.0,
+      "sine_sources": 9,
+      "graph_blocks": 12,
+      "expanded_physical_blocks": 21,
+      "errors": {
+        "time": 0.7269062759124254,
+        "spectral": 0.5783108923714503,
+        "spectrogram": 0.6409949663834521,
+        "envelope": 0.6147714468389422,
+        "attack": 0.6627692623714896,
+        "total": 0.6365390931956358
+      }
+    },
+    {
+      "name": "9 sources · sinus → saturation ×4 → passe-bas → enveloppe",
+      "seconds": 0.9228180421050638,
+      "sine_sources": 9,
+      "graph_blocks": 15,
+      "expanded_physical_blocks": 15,
+      "errors": {
+        "time": 0.9934699889137825,
+        "spectral": 0.5581600170580368,
+        "spectrogram": 0.5947845343451642,
+        "envelope": 0.5536716053216513,
+        "attack": 0.616051456798237,
+        "total": 0.6186743002610212
+      }
+    },
+    {
+      "name": "9 sources · sinus → saturation ×4 → passe-bas → enveloppe + impact",
+      "seconds": 0.23542633396573365,
+      "sine_sources": 9,
+      "graph_blocks": 20,
+      "expanded_physical_blocks": 20,
+      "errors": {
+        "time": 0.9986614140410263,
+        "spectral": 0.5613491249207814,
+        "spectrogram": 0.5915886391362906,
+        "envelope": 0.5348312705290141,
+        "attack": 0.6163680277610637,
+        "total": 0.616251551777649
+      }
+    }
+  ],
+  "best_procedural_error": 0.616251551777649,
+  "same_waveform_pcm16_playback_lower_bound": {
+    "is_synthesis_candidate": false,
+    "description": "Quantisation of the reference samples only; no sound model or source separation.",
+    "errors": {
+      "time": 0.00020154574404311596,
+      "spectral": 0.00013914093305521528,
+      "spectrogram": 0.00015142256109553276,
+      "envelope": 9.801732830353073e-06,
+      "attack": 3.811013177475179e-05,
+      "total": 0.00011331910486729816
+    }
+  },
+  "interpretation": "The weighted relative objective is a signal comparison, not a subjective percentage of perceived resemblance. PCM playback is not evidence that a procedural or analog model reached the target."
+}
