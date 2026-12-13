@@ -149,6 +149,42 @@
           "iterations": 3
         }
       ]
+    },
+    "saturation_test": {
+      "topology": "asymmetric saturation ×4 inserted after tonal sum and before the independent hammer-noise branch",
+      "starting_plain_model_error": 0.0740390950342461,
+      "unoptimized_saturation_error": 0.19657011021571685,
+      "best_optimized_error": 0.07401434806455244,
+      "physical_blocks": 73,
+      "parameters": {
+        "drive": 1.5953749252641443,
+        "bias": 0.7511568528804631,
+        "mix": 0.005329322254220618,
+        "level": 0.9989260664413826
+      },
+      "methods": [
+        {
+          "method": "Powell",
+          "score": 0.07401434806455244,
+          "evaluations": 136,
+          "iterations": 2
+        },
+        {
+          "method": "L-BFGS-B",
+          "score": 0.07401898636881288,
+          "evaluations": 104,
+          "iterations": 15
+        },
+        {
+          "method": "differential_evolution",
+          "score": 0.07467211916300467,
+          "evaluations": 181,
+          "iterations": 13
+        }
+      ],
+      "elapsed_seconds": 38.32,
+      "retained": false,
+      "reason": "The optimizer moved mix close to zero; its gain was only 0.0025 percentage point for one extra physical block, so the 72-block compact candidate remains the better simplicity trade-off."
     }
   },
   "target_error": 0.05,
