@@ -307,5 +307,263 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "residual_search": {
+    "method": "Recherche gloutonne : analyse du résidu du rendu courant, ajustement d’un mode amorti par candidat, sélection uniquement selon la fonction Objective complète et les mêmes poids. Pas de modification des tolérances. Les réalisations de bruit restent à graine fixée.",
+    "target_sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+    "measured_path": [
+      {
+        "modes": 52,
+        "physical_blocks": 112,
+        "score": 0.06891892087095397
+      },
+      {
+        "modes": 58,
+        "physical_blocks": 124,
+        "score": 0.06200732978557193
+      },
+      {
+        "modes": 60,
+        "physical_blocks": 128,
+        "score": 0.06003159261480147
+      },
+      {
+        "modes": 70,
+        "physical_blocks": 148,
+        "score": 0.05520924607533356
+      },
+      {
+        "modes": 88,
+        "physical_blocks": 184,
+        "score": 0.05165167279172124
+      }
+    ],
+    "best_with_current_128_physical_block_limit": {
+      "file": "examples/piano2-residual-60-limit.monpatch",
+      "sha256": "c87c280b5317e801f2debf6023bca42f3b5fdfd3fac5475c450ad489c3b4a15b",
+      "graph_nodes": 68,
+      "modal_sources": 60,
+      "physical_blocks": 128,
+      "metrics": {
+        "time": 0.09726191238001611,
+        "spectral": 0.0644240589013317,
+        "spectrogram": 0.06195667060521521,
+        "envelope": 0.03166464211061836,
+        "attack": 0.05391701274386776,
+        "total": 0.06003159261480147
+      },
+      "target_reached": false,
+      "expanded_render_max_absolute_difference": 7.446820937673237e-14,
+      "algorithm_note": "Le rendu se déplie exactement, mais prepare() ne peut pas ajouter les deux commandes MIDI à ce patch déjà long de 128 modules. Score toujours supérieur à 5 % ; aucun optimum global établi."
+    },
+    "best_residual_fit_experiment": {
+      "file": "examples/piano2-residual-88-over-limit.monpatch",
+      "sha256": "d3cb9b15e36cb59e263cd8bf1c881a765b81de4dfb04f67e4d2883683dc6c23f",
+      "graph_nodes": 96,
+      "modal_sources": 88,
+      "physical_blocks": 184,
+      "metrics": {
+        "time": 0.0843643151650548,
+        "spectral": 0.05479814914494987,
+        "spectrogram": 0.054940039071695194,
+        "envelope": 0.024477079057305555,
+        "attack": 0.04514816316986068,
+        "total": 0.05165167279172124
+      },
+      "target_reached": false,
+      "render_finite": true,
+      "midi_expansion_compatible": false,
+      "midi_expansion_result": "Dépliage limité à 128 modules ; simplifiez le modèle avant.",
+      "algorithm_note": "Rendu audio valide comme graphe modal, mais ne peut pas être déplié en oscillateurs + enveloppes et n’est pas exploitable dans le clavier du site. Surajustement à une seule note/prise probable ; ne pas sélectionner par défaut."
+    },
+    "measured_incremental_search_seconds": 72.36,
+    "retained_for_training": false,
+    "reason_not_training": "Ces mesures mono-note sont conservées comme références locales versionnées, pas comme exemples d’entraînement généralisables. Le meilleur score inférieur à 5 % dépend d’un graphe hors limite instrument et d’un réglage sur une seule prise. La mémoire collective du site stocke actuellement, après consentement, profils, stratégies et récompenses ; elle n’ingère pas ce patch ni l’audio. Pas d’entraînement ML ni de synchronisation serveur réalisés.",
+    "best_with_current_midi_limit": {
+      "file": "examples/piano2-residual-59-midi-limit.monpatch",
+      "sha256": "383d40f029117514b8eb9cc9cd188af08d3f7b0e687c86f6d4dd04e821e0af62",
+      "graph_nodes": 67,
+      "modal_sources": 59,
+      "physical_blocks": 126,
+      "metrics": {
+        "time": 0.09898611163507137,
+        "spectral": 0.06617857490325005,
+        "spectrogram": 0.06321061457673008,
+        "envelope": 0.03325715168922509,
+        "attack": 0.05331884310409343,
+        "total": 0.06109347656567345
+      },
+      "prepared_blocks_with_midi_controls": 128,
+      "target_reached": false,
+      "algorithm_note": "Compatible avec prepare() à la limite de 128 modules après ajout des deux commandes MIDI. Plus fidèle que le 52 modes, mais moins sobre et toujours au-dessus de 5 %."
+    },
+    "retained_for_future_comparison": true,
+    "rejected_compact_architecture": {
+      "topology": "Trois sinusoïdes proches de la fondamentale (cordes détunées) → saturation asymétrique suréchantillonnée → passe-bas → égaliseur → enveloppe exponentielle ; branche bruit blanc filtré/enveloppé ajoutée ensuite pour l’impact.",
+      "target_sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+      "objective_weights": {
+        "time": 0.1,
+        "spectral": 0.25,
+        "spectrogram": 0.5,
+        "envelope": 0.15,
+        "attack": 0.25
+      },
+      "sources": 3,
+      "blocks_without_impact": 9,
+      "prepared_blocks_without_impact": 11,
+      "initial_error": 0.5259336273652656,
+      "optimized_error": 0.351623949855466,
+      "optimized_metrics": {
+        "time": 0.5068279012257006,
+        "spectral": 0.3593011944577725,
+        "spectrogram": 0.3789700191032008,
+        "envelope": 0.20065552311132603,
+        "attack": 0.3177540422560803,
+        "total": 0.351623949855466
+      },
+      "optimizer": {
+        "method": "L-BFGS-B",
+        "function_evaluations": 704,
+        "iterations": 19,
+        "termination": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+        "elapsed_seconds": 19.97
+      },
+      "optimized_parameters": {
+        "strings": [
+          {
+            "frequency_hz": 438.9985531012092,
+            "amplitude": 0.36220329031109844,
+            "phase_rad": 3.1270314552234533
+          },
+          {
+            "frequency_hz": 439.1548377250706,
+            "amplitude": 0.3341269134417408,
+            "phase_rad": -0.6503267209096504
+          },
+          {
+            "frequency_hz": 441.4820456888289,
+            "amplitude": 0.004416559203130723,
+            "phase_rad": -2.2360187099044775
+          }
+        ],
+        "asymmetric_saturation": {
+          "drive": 3.994047125388469,
+          "bias": 0.481098949120248,
+          "mix": 0.6787552948803609,
+          "level": 0.5193410469900214
+        },
+        "lowpass": {
+          "fc_hz": 8999.999999691823,
+          "q": 0.707605095140889
+        },
+        "peak_eq": {
+          "fc_hz": 3000.0000003972223,
+          "q": 1.0017563628691648,
+          "db": -5.999781273888325
+        },
+        "envelope": {
+          "attack_s": 0.0001,
+          "tau_s": 0.49255468534114544,
+          "onset_s": 0.011645713979964785
+        }
+      },
+      "impact_noise": {
+        "blocks_added": 5,
+        "prepared_total_blocks": 16,
+        "error": 0.3491339062955416,
+        "metrics": {
+          "time": 0.5150440668400867,
+          "spectral": 0.36205002996872737,
+          "spectrogram": 0.3748271548448031,
+          "envelope": 0.20068570741989114,
+          "attack": 0.307536140631405,
+          "total": 0.3491339062955416
+        },
+        "parameters": {
+          "amplitude": 0.08206795752004303,
+          "seed": 42,
+          "highpass_fc_hz": 80,
+          "lowpass_fc_hz": 2500,
+          "noise_tau_s": 0.15,
+          "noise_onset_s": 0.004354166666666667
+        }
+      },
+      "decision": "Rejected: greatly misses the 5% target despite only 9 blocks; the impact branch adds five blocks for a small change. Kept in this report as a failed/diagnostic architecture, not as a training label or default."
+    },
+    "best_with_current_midi_limit_refined": {
+      "file": "examples/piano2-residual-59-midi-refined.monpatch",
+      "sha256": "25ed459aaa402851ea476cad82db0564764abb91fa14afa8c66aa6f9532581ae",
+      "graph_nodes": 67,
+      "modal_sources": 59,
+      "physical_blocks": 126,
+      "metrics": {
+        "time": 0.09132196027541918,
+        "spectral": 0.062076788090498235,
+        "spectrogram": 0.06252941113149857,
+        "envelope": 0.029326168419079392,
+        "attack": 0.05386297621180243,
+        "total": 0.05902461434538262
+      },
+      "prepared_blocks_with_midi_controls": 128,
+      "expanded_render_max_absolute_difference": 7.47501019415786e-14,
+      "target_under_5_percent": false,
+      "method": "Deux passes de projection variable fréquentielle sur les 20 modes les plus énergétiques ; 20 mises à jour de fréquence et tau retenues uniquement si l’objectif complet baisse. Amplitudes/phases re-projetées. Même référence et mêmes poids.",
+      "limitations": [
+        "Une note et une prise uniquement.",
+        "Le modèle utilise 59 modes ; ce n’est pas une réalisation analogique ni une nomenclature matérielle."
+      ]
+    },
+    "high_fidelity_single_note_experiment": {
+      "file": "examples/piano2-residual-88-impact-refined.monpatch",
+      "sha256": "3cebccdc69f7b45c3bd6e5ad302b47ee9315ec8c6e976d86c9607a58395a94a0",
+      "intermediate_coordinate_file": "examples/piano2-residual-88-projected-coordinate.monpatch",
+      "intermediate_sha256": "0d666e7eff8c9c56752a3bcfc6282242c9060ee5182a3e216dc2c51fa59b60a7",
+      "modal_sources": 88,
+      "graph_nodes": 96,
+      "physical_blocks": 184,
+      "scores_by_stage": {
+        "greedy_residual_fit": 0.05165167279172124,
+        "full_rate_linear_amplitude_phase_projection": 0.0504692139,
+        "frequency_tau_coordinate_refinement": 0.05011713401772311,
+        "impact_branch_parameter_refinement": 0.04998954714185812
+      },
+      "final_metrics": {
+        "time": 0.07702457215487588,
+        "spectral": 0.05242533365678695,
+        "spectrogram": 0.05489605186285699,
+        "envelope": 0.021571196122758398,
+        "attack": 0.04397775179118426,
+        "total": 0.04998954714185812
+      },
+      "single_excerpt_under_5_percent": true,
+      "general_goal_reached": false,
+      "render_finite": true,
+      "midi_expansion_compatible": false,
+      "midi_expansion_result": "Dépliage limité à 128 modules ; simplifiez le modèle avant.",
+      "method": "Projection linéaire plein débit des amplitudes/phases, trois passes de réglage coordonné fréquence/tau sur les 24 modes les plus énergétiques, puis L-BFGS-B sur huit paramètres de la branche bruit d’impact (amplitude, deux fréquences/Q, attaque, tau et début). Acceptation sur le même objectif complet, mêmes poids et même cible.",
+      "impact_optimizer": {
+        "method": "L-BFGS-B",
+        "function_evaluations": 261,
+        "iterations": 16,
+        "termination": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+        "elapsed_seconds": 46.92005616601091,
+        "best_parameters": {
+          "noise_amplitude": 0.09023669442497975,
+          "highpass_fc_hz": 71.4558718978296,
+          "highpass_q": 0.6508716141993983,
+          "lowpass_fc_hz": 158.9725901660698,
+          "lowpass_q": 0.564257025849307,
+          "envelope_attack_s": 0.0001,
+          "envelope_tau_s": 0.09329930228467236,
+          "envelope_onset_s": 0.03999921800448873
+        }
+      },
+      "risks": [
+        "Résultat ajusté à une seule note/prise/extrait ; surapprentissage probable.",
+        "Le modèle ne passe pas la limite du moteur instrument et ne peut pas servir au clavier MIDI actuel.",
+        "Le score d’objectif est une erreur numérique pondérée, pas une mesure perceptive.",
+        "Aucune équivalence électronique réelle validée."
+      ]
+    }
   }
 }
