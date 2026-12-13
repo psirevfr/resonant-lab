@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "measurement_date": "2026-12-13",
   "target": {
     "file": "../piano2.wav",
@@ -47,28 +47,49 @@
     "detailed": {
       "name": "Piano2 · détaillé · 52 modes + impact",
       "file": "examples/piano2-impact-body-detailed.monpatch",
-      "sha256": "ca999334cd4b471dde581d19f5709c3db47619556a54e18c78f3485f93c4b93a",
+      "sha256": "bf348e218caed56997ac0037c7d04b43d79c70a6949f6855eb00f6be5ead578c",
       "graph_nodes": 60,
       "modal_sources": 52,
       "noise_sources": 1,
       "physical_blocks": 112,
       "metrics": {
-        "time": 0.11897710818859678,
-        "spectral": 0.07708766586119108,
-        "spectrogram": 0.07093736626357038,
-        "envelope": 0.04422729441105284,
-        "attack": 0.05954671353376495,
-        "total": 0.07052726636883344
+        "time": 0.11706545457443776,
+        "spectral": 0.07560058567957752,
+        "spectrogram": 0.06892374039037422,
+        "envelope": 0.042328630972163855,
+        "attack": 0.05892317748137048,
+        "total": 0.06891892087095397
       },
       "render_finite": true,
       "expanded_graph_nodes": 112,
       "expanded_physical_blocks": 112,
-      "expanded_max_absolute_difference": 6.98885394001536e-14
+      "expanded_max_absolute_difference": 7.447514827063628e-14
     },
     "compact": {
-      "name": "Piano2 · compact · 32 modes + impact",
+      "name": "Piano2 · sobre · 31 modes + impact",
       "file": "examples/piano2-impact-body-compact.monpatch",
-      "sha256": "51dd7d1c49d4302724fd213f93054682d6c0751f8127b3777bf2cb9bafc71553",
+      "sha256": "1767ab64a72982495dee5a6c268b784f7dd82eacfa03a3d249e0a2a7169a8715",
+      "graph_nodes": 39,
+      "modal_sources": 31,
+      "noise_sources": 1,
+      "physical_blocks": 70,
+      "metrics": {
+        "time": 0.12432891829988713,
+        "spectral": 0.08311183308833034,
+        "spectrogram": 0.07393722055637746,
+        "envelope": 0.04331782049478805,
+        "attack": 0.06663302089534068,
+        "total": 0.07466831094265072
+      },
+      "render_finite": true,
+      "expanded_graph_nodes": 70,
+      "expanded_physical_blocks": 70,
+      "expanded_max_absolute_difference": 9.360047459328058e-14
+    },
+    "compact_more_faithful_alternative": {
+      "name": "Piano2 · compact fidèle · 32 modes + impact",
+      "file": "examples/piano2-impact-body-compact-32.monpatch",
+      "sha256": "b8d822bf90b5eff4d25b3f859ef032e5c8d0248a9e03d00e00d2d44c06e9deac",
       "graph_nodes": 40,
       "modal_sources": 32,
       "noise_sources": 1,
@@ -90,61 +111,74 @@
   "search": {
     "detailed_history": [
       {
-        "stage": "48 modes + impact, after low mode and impact refinements",
+        "stage": "48 modes + impact after low-body and impact refinement",
         "score": 0.08053776071427843,
         "physical_blocks": 104
       },
       {
-        "stage": "two residual string modes, amplitudes/phases fitted against full residual",
+        "stage": "add two residual string modes",
         "score": 0.07143983694275545,
         "modes": 50,
         "physical_blocks": 108
       },
       {
-        "stage": "two additional candidate modes, then dominant frequency/decay refinement",
+        "stage": "add two more residual modes and tune dominant modes",
         "score": 0.07052726636883344,
+        "modes": 52,
+        "physical_blocks": 112
+      },
+      {
+        "stage": "refit six main low modes, then main amplitudes/phases, attacks and onsets",
+        "score": 0.06891892087095397,
         "modes": 52,
         "physical_blocks": 112
       }
     ],
     "compact_history": {
-      "start_score": 0.07143983694275545,
-      "start_modes": 50,
-      "start_blocks": 108,
-      "greedy_removals": 18,
-      "refined_score": 0.0740390950342461,
-      "final_modes": 32,
-      "final_blocks": 72,
+      "start_score": 0.06891892087095397,
+      "start_modes": 52,
+      "start_blocks": 112,
+      "greedy_removals": 21,
+      "score_before_final_top_three_refit": 0.07470666790294027,
+      "refined_score": 0.07466831094265072,
+      "final_modes": 31,
+      "final_blocks": 70,
       "next_best_single_removal": {
-        "mode": "body-mode-5",
-        "score": 0.07500896481654845,
-        "physical_blocks": 70
+        "mode": "body-mode-8",
+        "score": 0.07578460688527684,
+        "physical_blocks": 68
       },
-      "threshold_used_before_refinement": 0.075,
-      "global_minimum_proven": false
+      "acceptance_cap_used_for_pruning": 0.075,
+      "global_minimum_proven": false,
+      "pareto_alternative": {
+        "file": "examples/piano2-impact-body-compact-32.monpatch",
+        "modes": 32,
+        "blocks": 72,
+        "score": 0.0740390950342461
+      }
     },
     "final_three_solver_comparison": {
-      "model": "compact, 32 modes",
+      "model": "compact, 31 modes",
       "parameters": "frequency/amplitude/phase/tau on the three highest-amplitude modes",
-      "before": 0.07406363864594825,
-      "after": 0.0740390950342461,
-      "seconds": 38.931,
+      "before": 0.07470666790294027,
+      "after": 0.07466831094265072,
+      "seconds": 38.037,
       "methods": [
         {
           "method": "Powell",
-          "score": 0.07406363864594825,
-          "evaluations": 179,
+          "score": 0.07470666790294027,
+          "evaluations": 178,
           "iterations": 1
         },
         {
           "method": "L-BFGS-B",
-          "score": 0.0740390950342461,
+          "score": 0.07466831094265072,
           "evaluations": 181,
-          "iterations": 7
+          "iterations": 6
         },
         {
           "method": "differential_evolution",
-          "score": 0.07406363864594825,
+          "score": 0.07470666790294027,
           "evaluations": 181,
           "iterations": 3
         }
@@ -185,6 +219,78 @@
       "elapsed_seconds": 38.32,
       "retained": false,
       "reason": "The optimizer moved mix close to zero; its gain was only 0.0025 percentage point for one extra physical block, so the 72-block compact candidate remains the better simplicity trade-off."
+    },
+    "frequency_drift_prototype": {
+      "method": "Offline least-squares prototype: allow a linear frequency slope on the eight modes around the fundamental while retaining their amplitudes, phases, decays and physical count.",
+      "baseline_error": 0.07052726636883344,
+      "after_error": 0.0700501258841355,
+      "absolute_score_gain": 0.000477140484698,
+      "gain_percentage_points": 0.0477140484698,
+      "seconds": 8.309,
+      "estimated_slopes_hz_per_second": [
+        0.00182,
+        0.01488,
+        0.00267,
+        1.04396,
+        -0.07276,
+        0.05438,
+        -0.00093,
+        -0.57475
+      ],
+      "integrated": false,
+      "reason": "The gain is too small to justify a new DSP block parameter and corresponding Python/WebAssembly/audio-worker parity work."
+    },
+    "chirped_mode_replacement_prototype": {
+      "method": "Offline least-squares prototype replacing eight near-fundamental modes with four chirped modes; not an executable site patch.",
+      "baseline_error": 0.07052726636883344,
+      "after_error": 0.13271821392104743,
+      "replaced_modes": 8,
+      "proposed_modes": 4,
+      "retained": false,
+      "reason": "The fit entered a poor local minimum and degraded the measured objective."
+    },
+    "detailed_refinements": {
+      "low_modes_frequency_amplitude_phase_decay": {
+        "before": 0.07052726636883344,
+        "after": 0.06970420099698468,
+        "seconds": 33.007,
+        "parameters": 24,
+        "iterations": 17
+      },
+      "top_modes_amplitude_phase": {
+        "before": 0.06970420099698468,
+        "after": 0.06894832570122036,
+        "seconds": 33.533,
+        "parameters": 12,
+        "iterations": 16
+      },
+      "top_modes_attack_onset": {
+        "before": 0.06894832570122036,
+        "after": 0.06891892087095397,
+        "seconds": 33.471,
+        "parameters": 12,
+        "iterations": 4
+      }
+    },
+    "high_frequency_hammer_noise_test": {
+      "topology": "seeded white noise → 2nd-order high-pass → 2nd-order low-pass → short envelope, added to the separate body mixer",
+      "base_score": 0.06891892087095397,
+      "seed_score": 0.06901307750707476,
+      "best_score": 0.068918599254993,
+      "physical_blocks": 116,
+      "elapsed_seconds": 45.257,
+      "parameters": {
+        "amplitude": 0.0037672432243899675,
+        "highpass_fc_hz": 1250.2479011050696,
+        "highpass_q": 0.4125996394458921,
+        "lowpass_fc_hz": 4500.89244397825,
+        "lowpass_q": 0.3535701064325137,
+        "attack_seconds": 0.00025004958022101394,
+        "decay_tau_seconds": 0.010588201827406125,
+        "onset_seconds": 1.8571959351422311
+      },
+      "retained": false,
+      "reason": "The optimizer moved onset far from the piano attack and reduced noise level; gain is only 0.000032 percentage point for four extra blocks."
     }
   },
   "target_error": 0.05,

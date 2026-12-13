@@ -52,16 +52,21 @@ La source originale est conservée. Le contrôle utilise les **3 premières seco
 | Variante | Modes amortis | Blocs dépliés | Erreur pondérée | Erreur temporelle | Usage |
 |---|---:|---:|---:|---:|---|
 | Patch fourni | 39 | 85 | 13.14 % | 18.48 % | Source intacte |
-| Fidélité détaillée | 52 | 112 | 7.05 % | 11.90 % | Meilleure mesure de cette passe |
-| Compromis compact | 32 | 72 | 7.40 % | 12.44 % | 13 blocs de moins que la source |
+| Fidélité détaillée | 52 | 112 | 6.89 % | 11.71 % | Meilleure mesure de cette passe |
+| Compact, priorité au nombre de blocs | 31 | 70 | 7.47 % | 12.43 % | 15 blocs de moins que la source |
+| Compact, fidélité légèrement meilleure | 32 | 72 | 7.40 % | 12.44 % | Deux blocs de plus que l’option compacte |
 
-La variante détaillée ajoute des résonances estimées dans le résidu autour de la fondamentale et optimise ensuite les modes dominants. Le compromis compact retire **18 modes** par ablation gloutonne, puis réajuste les trois modes les plus énergétiques avec Powell, L-BFGS-B et l’évolution différentielle. L-BFGS-B gagne seulement **0,0025 point de pourcentage** dans cette dernière comparaison. Le retrait individuel suivant du modèle compact dépasse 7,50 % ; cela ne prouve pas un minimum global.
+La variante détaillée ajoute des résonances estimées dans le résidu autour de la fondamentale, puis affine les modes graves et dominants. Le modèle à 31 modes retire **21 modes** par ablation gloutonne, puis réajuste ses trois modes les plus énergétiques avec Powell, L-BFGS-B et l’évolution différentielle. L-BFGS-B gagne **0,0038 point de pourcentage** lors de cette passe. Retirer encore le mode le moins dommageable fait monter l’erreur à **7,58 %**. Cette sélection gloutonne n’établit pas un minimum global.
 
-La saturation asymétrique ×4 a aussi été insérée après la somme tonale, en laissant le bruit de marteau sur sa branche séparée. Après réglage, le mélange de saturation est presque nul (**0,0053**) et l’erreur passe seulement de **7,4039 % à 7,4014 %**, avec un bloc de plus. Je l’ai écartée du compromis compact : elle n’apporte pas un gain mesurable suffisant pour sa complexité.
+La saturation asymétrique ×4 a aussi été insérée après la somme tonale, en laissant le bruit de marteau sur sa branche séparée. Sur le modèle à 32 modes, son mélange réglé est presque nul (**0,0053**) et l’erreur passe seulement de **7,4039 % à 7,4014 %**, avec un bloc de plus. Je l’ai écartée : ce gain est négligeable.
 
-**Le seuil de 5 % n’est pas atteint** : le meilleur score mesuré est 7,05 %. Le score est une erreur numérique pondérée et ne garantit ni ressemblance perceptive, ni résultat équivalent sur une autre note. Le benchmark antérieur à neuf sources avec saturation et filtres a obtenu 61,6 % sur piano2.wav à 44,1 kHz ; sa fréquence d’échantillonnage diffère de la validation présente à 48 kHz.
+Une branche distincte de bruit blanc aigu, passe-haut, passe-bas et enveloppe courte a été testée pour le marteau. Le solveur l’a presque supprimée et a déplacé son départ loin de l’attaque ; l’amélioration est de **0,00003 point** pour quatre blocs de plus. Cette branche n’est pas conservée.
 
-Les deux candidats enregistrés sont examples/piano2-impact-body-detailed.monpatch et examples/piano2-impact-body-compact.monpatch. Le dépliage modal en oscillateur + enveloppe a été rerendu : la sortie reste finie et l’écart maximal est respectivement 6.99e-14 et 8.33e-14. Les mesures, paramètres de validation, empreintes et limites sont dans docs/piano2-impact-optimization-validation.json. Aucun WAV ni secret n’y est stocké.
+J’ai aussi testé une légère dérive de fréquence sur les huit modes proches de la fondamentale : le score détaillé passe de 7,0527 % à **7,0050 %**, un gain de seulement **0,0477 point**. Remplacer ces huit modes par quatre modes à fréquence glissante échoue et monte à 13,27 %. Je ne change donc pas le moteur DSP pour ces pistes : leur gain ne justifie pas une nouvelle fonction ni son portage et sa validation sur les deux moteurs.
+
+**Le seuil de 5 % n’est pas atteint** : le meilleur score mesuré est 6,89 %. Le score est une erreur numérique pondérée et ne garantit ni ressemblance perceptive, ni résultat équivalent sur une autre note. Le benchmark antérieur à neuf sources avec saturation et filtres a obtenu 61,6 % sur piano2.wav à 44,1 kHz ; sa fréquence d’échantillonnage diffère de la validation présente à 48 kHz.
+
+Les trois candidats enregistrés sont examples/piano2-impact-body-detailed.monpatch, examples/piano2-impact-body-compact.monpatch et examples/piano2-impact-body-compact-32.monpatch. Le dépliage modal en oscillateur + enveloppe a été rerendu : les sorties restent finies et les écarts maximaux sont respectivement 7.45e-14, 9.36e-14 et 8.33e-14. Les mesures, paramètres de validation, empreintes et limites sont dans docs/piano2-impact-optimization-validation.json. Aucun WAV ni secret n’y est stocké.
 
 Cette expérience est conservée comme **référence locale** (patchs + métriques), consultable lors d’une prochaine comparaison. Le générateur du site ne la réutilise pas automatiquement. Elle n’est pas versée à la mémoire collective : celle-ci enregistre actuellement, après consentement, des profils, pistes et récompenses, pas le patch complet ni le WAV. Le nombre de blocs est une convention de dépliage DSP ; il ne valide pas un schéma électronique réel, un prix ou une consommation.
 

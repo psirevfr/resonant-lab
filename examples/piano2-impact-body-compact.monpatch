@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "Piano2 · compact · 32 modes + impact",
+  "name": "Piano2 · sobre · 31 modes + impact",
   "sample_rate": 48000,
   "duration": 3.0,
   "nodes": [
@@ -27,12 +27,12 @@
       "type": "modal",
       "label": "Mode 2 · sinus",
       "parameters": {
-        "frequency": 439.00900044936776,
-        "amplitude": 0.3974907224218648,
-        "phase": 3.098241850763716,
-        "tau": 0.5212657571403758,
-        "attack": 0.0007933374116128512,
-        "onset": 0.01125
+        "frequency": 439.01001280647426,
+        "amplitude": 0.39312591828651927,
+        "phase": 3.104031088451266,
+        "tau": 0.521262092651251,
+        "attack": 0.0007933374118287578,
+        "onset": 0.011250035860692844
       },
       "position": {
         "x": 30.0,
@@ -45,12 +45,12 @@
       "type": "modal",
       "label": "Mode 3 · sinus",
       "parameters": {
-        "frequency": 439.15006848947974,
-        "amplitude": 0.21958371315871916,
-        "phase": -0.6362670532955437,
-        "tau": 0.865698059562968,
-        "attack": 0.0006896350294280436,
-        "onset": 0.01125
+        "frequency": 439.1506282124659,
+        "amplitude": 0.2168127697544827,
+        "phase": -0.6315448746373886,
+        "tau": 0.8656994496609707,
+        "attack": 0.000689635029374808,
+        "onset": 0.01125010406958907
       },
       "position": {
         "x": 30.0,
@@ -117,12 +117,12 @@
       "type": "modal",
       "label": "Mode 7 · sinus",
       "parameters": {
-        "frequency": 878.5136173194201,
-        "amplitude": 0.10093290246117141,
-        "phase": 0.3951018417304244,
-        "tau": 0.21050356359155617,
-        "attack": 0.00048265009068450536,
-        "onset": 0.01125
+        "frequency": 878.502116739912,
+        "amplitude": 0.1010859071848778,
+        "phase": 0.4028706023651112,
+        "tau": 0.21050354337302846,
+        "attack": 0.0004826500906842667,
+        "onset": 0.011249943847631737
       },
       "position": {
         "x": 270.0,
@@ -171,12 +171,12 @@
       "type": "modal",
       "label": "Mode 10 · sinus",
       "parameters": {
-        "frequency": 1318.1690691914177,
-        "amplitude": 0.053298181305602245,
-        "phase": -2.048371400426778,
-        "tau": 0.0521244617930575,
-        "attack": 0.0005068297508352964,
-        "onset": 0.01125
+        "frequency": 1318.1564698549043,
+        "amplitude": 0.05122927626752539,
+        "phase": -2.0524482812211406,
+        "tau": 0.052124456837838354,
+        "attack": 0.0005068297508354062,
+        "onset": 0.011250267995020137
       },
       "position": {
         "x": 270.0,
@@ -207,12 +207,12 @@
       "type": "modal",
       "label": "Mode 12 · sinus",
       "parameters": {
-        "frequency": 1320.6991965517373,
-        "amplitude": 0.08147691965852225,
-        "phase": 1.1226905663958267,
-        "tau": 0.04728816734345384,
-        "attack": 0.0008458245009237867,
-        "onset": 0.01125
+        "frequency": 1320.7193929896507,
+        "amplitude": 0.07948068552548113,
+        "phase": 1.1280460429308485,
+        "tau": 0.04728803954584543,
+        "attack": 0.0008458245009249506,
+        "onset": 0.011249852306605614
       },
       "position": {
         "x": 270.0,
@@ -531,34 +531,16 @@
       "type": "modal",
       "label": "Résonance grave 1",
       "parameters": {
-        "frequency": 83.96475324010026,
-        "amplitude": 0.04134589014239486,
-        "phase": -1.4016627186617476,
-        "tau": 0.17968367492128445,
-        "attack": 0.01701836704989935,
-        "onset": 0.0016146587798711153
+        "frequency": 83.96383138437454,
+        "amplitude": 0.041452407191368966,
+        "phase": -1.3931433349460849,
+        "tau": 0.17968354326741576,
+        "attack": 0.020081673117853558,
+        "onset": 0.0016146400720437404
       },
       "position": {
         "x": 1200.0,
         "y": 180.0
-      },
-      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
-    },
-    {
-      "id": "body-mode-2",
-      "type": "modal",
-      "label": "Résonance grave 2",
-      "parameters": {
-        "frequency": 108.94901822576125,
-        "amplitude": 0.0058885959855770244,
-        "phase": 1.22015491337023,
-        "tau": 0.2850681146889332,
-        "attack": 0.004081188373395429,
-        "onset": 0.02520329547113106
-      },
-      "position": {
-        "x": 1200.0,
-        "y": 360.0
       },
       "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
     },
@@ -596,10 +578,10 @@
       "type": "modal",
       "label": "Résonance grave 77 Hz",
       "parameters": {
-        "frequency": 80.85877504777561,
-        "amplitude": 0.00651577427297264,
-        "phase": 0.7550059171621295,
-        "tau": 1.0861255723235224,
+        "frequency": 80.87438381130607,
+        "amplitude": 0.0062210893654102385,
+        "phase": 0.7550716548616365,
+        "tau": 1.0861368156340485,
         "attack": 0.0067181882025744225,
         "onset": 0.029464800171919707
       },
@@ -610,32 +592,14 @@
       "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
     },
     {
-      "id": "body-mode-5",
-      "type": "modal",
-      "label": "Résonance grave 98 Hz",
-      "parameters": {
-        "frequency": 90.14799544739316,
-        "amplitude": 0.01704459234007221,
-        "phase": -0.7615878828453821,
-        "tau": 0.058389015458650106,
-        "attack": 0.01612615948031755,
-        "onset": 0.02543253518969494
-      },
-      "position": {
-        "x": 1200.0,
-        "y": 900.0
-      },
-      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
-    },
-    {
       "id": "body-mode-8",
       "type": "modal",
       "label": "Résonance grave 185 Hz",
       "parameters": {
-        "frequency": 188.10055034364893,
-        "amplitude": 0.006628705333586064,
-        "phase": 1.5371224217713335,
-        "tau": 0.2080922391697796,
+        "frequency": 187.97974353187692,
+        "amplitude": 0.0077452764108260925,
+        "phase": 1.5371791460451778,
+        "tau": 0.20808702996568454,
         "attack": 0.007080982086698591,
         "onset": 0.003179232521928175
       },
@@ -672,6 +636,24 @@
         "amplitude": 0.004380751520653376,
         "phase": 2.2501952079290977,
         "tau": 2.9999999999999996,
+        "attack": 0.0005,
+        "onset": 0.01125
+      },
+      "position": {
+        "x": 700.0,
+        "y": 120.0
+      },
+      "reason": "Mode résiduel choisi par ajustement du signal complet ; utile uniquement sur la note et l’extrait de validation. À revalider avant toute transposition ou réalisation physique."
+    },
+    {
+      "id": "residual-string-4",
+      "type": "modal",
+      "label": "Résonance de corde 4",
+      "parameters": {
+        "frequency": 442.9946826773915,
+        "amplitude": 0.005361948786190627,
+        "phase": -2.1149063698463317,
+        "tau": 0.38134118336846823,
         "attack": 0.0005,
         "onset": 0.01125
       },
@@ -844,11 +826,6 @@
       "target": "body-mix"
     },
     {
-      "id": "body-mode-2-out",
-      "source": "body-mode-2",
-      "target": "body-mix"
-    },
-    {
       "id": "body-mode-3-out",
       "source": "body-mode-3",
       "target": "body-mix"
@@ -856,11 +833,6 @@
     {
       "id": "body-mode-4-body-mix",
       "source": "body-mode-4",
-      "target": "body-mix"
-    },
-    {
-      "id": "body-mode-5-body-mix",
-      "source": "body-mode-5",
       "target": "body-mix"
     },
     {
@@ -876,6 +848,11 @@
     {
       "id": "residual-string-2-out",
       "source": "residual-string-2",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-string-4-out",
+      "source": "residual-string-4",
       "target": "body-mix"
     }
   ]
