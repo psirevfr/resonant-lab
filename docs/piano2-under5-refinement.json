@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "measurement_date": "2026-12-13",
+  "title": "Piano2 — affinage modal et réduction contrôlée",
+  "target": {
+    "file": "piano2.wav",
+    "sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+    "selection_start_seconds": 0,
+    "duration_seconds": 3,
+    "sample_rate": 48000,
+    "channels_after_mono": 1,
+    "fundamental_estimate_hz": 438.8029168
+  },
+  "objective": {
+    "definition": "backend/lab/metrics.py Objective",
+    "weights": {
+      "time": 0.1,
+      "spectral": 0.25,
+      "spectrogram": 0.5,
+      "envelope": 0.15,
+      "attack": 0.25
+    },
+    "threshold": 0.05,
+    "interpretation": "Erreur numérique pondérée sur le même extrait, pas une mesure perceptive.",
+    "requested_sample_threshold_reached": true,
+    "block_count_definition": "Décompte de blocs du graphe Resonant : un mode modal devient un oscillateur et une enveloppe lors de la préparation MIDI. Ce n’est pas une nomenclature électronique, un coût ni une consommation électrique."
+  },
+  "reference_comparison": [
+    {
+      "name": "Patch utilisateur resonant.monpatch",
+      "file": "../resonant.monpatch (source locale, non copiée)",
+      "modal_sources": 39,
+      "graph_nodes": 85,
+      "blocks": 85,
+      "weighted_error": 0.1314058502457333
+    },
+    {
+      "name": "Meilleur candidat historique MIDI",
+      "file": "examples/piano2-residual-59-midi-refined.monpatch",
+      "modal_sources": 59,
+      "blocks": 126,
+      "prepared_blocks": 128,
+      "weighted_error": 0.05902461434538262
+    },
+    {
+      "name": "Meilleur candidat historique sous 5 %, non MIDI",
+      "file": "examples/piano2-residual-88-impact-refined.monpatch",
+      "modal_sources": 88,
+      "blocks": 184,
+      "prepared": false,
+      "weighted_error": 0.04998954714185812
+    }
+  ],
+  "selected_candidates": {
+    "examples/piano2-48-modes-under5-midi.monpatch": {
+      "sha256": "3876aaacd854864c770a5e5331e833b02df9930adf5008e13ebd68e52760d5f6",
+      "modal_sources": 48,
+      "graph_nodes": 54,
+      "blocks": 102,
+      "prepared_midi_blocks": 104,
+      "weighted_error": 0.049783892664721545,
+      "metrics": {
+        "time": 0.07589245126111478,
+        "spectral": 0.05449205577927294,
+        "spectrogram": 0.054028137867896966,
+        "envelope": 0.0270106578372057,
+        "attack": 0.039807756601771514,
+        "total": 0.049783892664721545
+      },
+      "expanded_render_max_absolute_difference": 9.272443923791229e-14,
+      "expanded_render_rms_difference": 1.2972215711337737e-14
+    },
+    "examples/piano2-54-modes-higher-fidelity-midi.monpatch": {
+      "sha256": "fca58ff50d4d33669b63b63b30144d0728bbb5056b01eca8c1f3ee03d20d1908",
+      "modal_sources": 54,
+      "graph_nodes": 60,
+      "blocks": 114,
+      "prepared_midi_blocks": 116,
+      "weighted_error": 0.04960751707574905,
+      "metrics": {
+        "time": 0.07564895944951229,
+        "spectral": 0.05417714599560776,
+        "spectrogram": 0.05365414605234724,
+        "envelope": 0.027226191140014414,
+        "attack": 0.03995684881462945,
+        "total": 0.04960751707574905
+      },
+      "expanded_render_max_absolute_difference": 7.889001951699726e-14,
+      "expanded_render_rms_difference": 1.4027912821430669e-14
+    }
+  },
+  "method": {
+    "steps": [
+      "projection initiale sur le signal existant",
+      "ajustement coordonné fréquence, décroissance, attaque, départ, amplitude et phase propres à chaque mode",
+      "ajout ciblé d’un mode amorti sur le résidu vers 350 Hz",
+      "aplatissement exact des sommateurs en un seul mélange",
+      "suppression gloutonne de chaque mode uniquement si le score complet reste strictement inférieur à 5 %",
+      "réajustement des paramètres entre les passes de réduction"
+    ],
+    "residual_mode_seed_hz": 350.09765625,
+    "residual_mode_fitted_hz": 348.098,
+    "rejected_compaction": "Remplacer un mode par un égaliseur a donné 5,014 % après comparaison Powell, L-BFGS-B et évolution différentielle ; variante rejetée."
+  },
+  "ablations": {
+    "impact_noise_removed_error": 0.05200876133564358,
+    "least_harmful_single_mode_removed_error": 0.05015266496490971,
+    "meaning": "Le bruit filtré de marteau est utile au seuil sur cet extrait. Retirer un autre mode du candidat 48 modes franchit aussi le seuil lors de l’ablation unitaire."
+  },
+  "validation": {
+    "expanded_render_max_absolute_difference": 9.272443923791229e-14,
+    "expanded_render_rms_difference": 1.2972215711337737e-14,
+    "prepared_midi_notes_smoke_test": [
+      48,
+      69,
+      81
+    ],
+    "all_finite": true,
+    "python_tests": "8 tests ciblés compacts passés",
+    "pyodide_generation_parity": "passed",
+    "pyodide_sobriety_parity": "passed"
+  },
+  "generalization": {
+    "second_recording_same_estimated_f0_weighted_error": 1.8008929836592986,
+    "used_for_fitting": false,
+    "interpretation": "La prise piano.wav est un contrôle distinct non aligné, pas une validation comparable de transposition. Le score sous 5 % ne s’applique qu’à l’extrait piano2 calibré."
+  },
+  "learning": {
+    "retained_as_local_reference": true,
+    "general_model_training_performed": false,
+    "reason": "Une seule note et une seule prise ne constituent pas un jeu d’entraînement ou de validation indépendant ; les paramètres sont surajustés à cet extrait. Aucun WAV ni signal brut n’est stocké dans ce rapport."
+  },
+  "limits": [
+    "48 modes restent nécessaires pour passer le seuil par ablation locale ; c’est plus que les 39 oscillateurs du patch source.",
+    "L’architecture bruit blanc + filtres + saturation à neuf sources avait échoué précédemment ; aucun remplacement global par une source compacte n’a passé les critères.",
+    "Pas de validation de timbre sur d’autres notes, vélocités, pianos, clavier physique ou circuit analogique.",
+    "La recherche gloutonne établit un minimum local dans les essais effectués, pas un optimum global."
+  ],
+  "input_patch": {
+    "file": "../resonant.monpatch",
+    "sha256": "bed2a33e3922b4dfef67a914e1d046bc5e3fcbcccbe456ed3a20c3132dacf2c1",
+    "name": "39 modes / détaillés · attaque ajustée + impact",
+    "sample_rate": 48000,
+    "duration_seconds": 3.0,
+    "graph_nodes": 85,
+    "blocks": 85,
+    "prepared_midi_blocks": 87,
+    "weighted_error": 0.1314058502457333
+  },
+  "post_threshold_refinement": {
+    "measurement_date": "2026-12-13",
+    "target_sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+    "input_patch_sha256": "bed2a33e3922b4dfef67a914e1d046bc5e3fcbcccbe456ed3a20c3132dacf2c1",
+    "method": "Comparaison locale des trois solveurs sur 24 paramètres (amplitude, phase, tau, attaque de six modes énergétiques), puis ablation unitaire mesurée au rendu complet. Aucun critère audio ni poids modifié.",
+    "solver_budget": {
+      "max_iterations": 8,
+      "evaluations_per_method": 144,
+      "total_runtime_seconds_first_pass": 44.001,
+      "converged": false,
+      "note": "Les budgets d’évaluations ont été atteints ; résultats = meilleur point observé, pas optimum garanti."
+    },
+    "comparison_from_48_mode_candidate": [
+      {
+        "method": "Powell",
+        "weighted_error": 0.049566532944458015,
+        "iterations": 0,
+        "evaluations": 144
+      },
+      {
+        "method": "L-BFGS-B",
+        "weighted_error": 0.04964265707186332,
+        "iterations": 2,
+        "evaluations": 144
+      },
+      {
+        "method": "differential_evolution",
+        "weighted_error": 0.04978094277119033,
+        "iterations": 0,
+        "evaluations": 144
+      }
+    ],
+    "selected_48_mode": {
+      "file": "examples/piano2-48-modes-under5-midi-optimized.monpatch",
+      "sha256": "3d9ed8c0f78248663400a4f1c984b197c7fca51bb8656db31103ef7dfaa6aafe",
+      "modes": 48,
+      "graph_nodes": 54,
+      "instrument_blocks": 102,
+      "prepared_midi_nodes": 104,
+      "weighted_error": 0.049566532944458015,
+      "metrics": {
+        "time": 0.07626851101570216,
+        "spectral": 0.054460925602993454,
+        "spectrogram": 0.05358645124937846,
+        "envelope": 0.026397793941546732,
+        "attack": 0.039852755849330776
+      },
+      "band_errors": {
+        "grave": 0.0537261843897632,
+        "medium": 0.0606369128611435,
+        "presence": 0.1688555620293581,
+        "aigu": 0.24113473877954034
+      },
+      "prepared_render_max_absolute_difference": 8.148516583705856e-14
+    },
+    "ablation_from_48_mode": {
+      "removed_mode": "mode-27",
+      "weighted_error_after_removal": 0.04993690432785704,
+      "mode_count": 47,
+      "graph_nodes": 53,
+      "instrument_blocks": 100,
+      "prepared_midi_nodes": 102
+    },
+    "comparison_from_47_mode_candidate": [
+      {
+        "method": "Powell",
+        "weighted_error": 0.04992611413798446,
+        "iterations": 0,
+        "evaluations": 144
+      },
+      {
+        "method": "L-BFGS-B",
+        "weighted_error": 0.04992454241612171,
+        "iterations": 4,
+        "evaluations": 144
+      },
+      {
+        "method": "differential_evolution",
+        "weighted_error": 0.04993444544314859,
+        "iterations": 0,
+        "evaluations": 144
+      }
+    ],
+    "solver_budget_second_pass": {
+      "max_iterations": 8,
+      "total_runtime_seconds": 45.94,
+      "converged": false
+    },
+    "selected_47_mode": {
+      "file": "examples/piano2-47-modes-under5-midi-optimized.monpatch",
+      "sha256": "23e1c160f1cbda32aa8714c339e0c63aea71f84b5929520f18aa301cb66c17f9",
+      "modes": 47,
+      "graph_nodes": 53,
+      "instrument_blocks": 100,
+      "prepared_midi_nodes": 102,
+      "weighted_error": 0.04992454241612171,
+      "metrics": {
+        "time": 0.0768443904299851,
+        "spectral": 0.05466241560123554,
+        "spectrogram": 0.053892926217103704,
+        "envelope": 0.026423266543379946,
+        "attack": 0.0405827279471436
+      },
+      "band_errors": {
+        "grave": 0.053677761073540636,
+        "medium": 0.0602091003995928,
+        "presence": 0.19175798531858856,
+        "aigu": 0.241171140123813
+      },
+      "prepared_render_max_absolute_difference": 1.0915704104497159e-13,
+      "ablation_check": {
+        "modes_tested": 47,
+        "best_removal": {
+          "mode": "mode-20",
+          "weighted_error": 0.05029114613444772
+        },
+        "any_single_removal_below_5_percent": false
+      }
+    },
+    "selection_note": "Le 47 modes a le moins de blocs mesurés sous le seuil mais seulement 0.00755 point de marge. Le 48 modes a 0.04335 point de marge, donc est recommandé pour une marge numérique plus confortable. Le 54 modes réduit les erreurs de bandes présence/aigu mais a plus de blocs et un score pondéré très voisin (4.96075 %).",
+    "learning_status": "Résultat conservé comme expérience locale versionnée avec patch, empreinte, coût et mesures. Aucun apprentissage collectif ni généralisation n’est revendiqué : une seule note/prise ne suffit pas."
+  }
+}

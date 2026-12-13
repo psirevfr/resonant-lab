@@ -167,7 +167,7 @@ def demo(request:Request,user:dict=Depends(require_api_user)):
         rec=read_wav(wav_bytes(x,fs),'Note modale de démonstration.wav'); key=store_audio(rec,user["id"])
         return {'id':key,'metadata':rec.metadata(),'view':view(x,fs)}
 
-@api_router.get('/api/audio/{key}/wav',dependencies=[Depends(require_account)])
+@api_router.get('/api/audio/{key}/wav')
 def original(key:str,request:Request,user:dict=Depends(require_api_user)): return wav_response(get_recording(key,user["id"]).original,request.headers.get('range'))
 
 @api_router.get('/api/audio/{key}/segment')
@@ -276,11 +276,11 @@ def validate_patch(patch:Patch):
     for node in normalized.nodes: node.parameters=parameters(node.type,node.parameters,patch.sample_rate)
     return normalized.model_dump()
 
-@api_router.post('/api/export/svg',dependencies=[Depends(require_account)])
+@api_router.post('/api/export/svg')
 def svg(patch:Patch):
     validate(patch); return Response(graph_svg(patch),media_type='image/svg+xml')
 
-@api_router.post('/api/export/csv',dependencies=[Depends(require_account)])
+@api_router.post('/api/export/csv')
 def csv_export(patch:Patch):
     validate(patch); out=StringIO(); writer=csv.writer(out); writer.writerow(['block_id','type','parameter','value','unit'])
     definitions=catalog()
@@ -288,7 +288,7 @@ def csv_export(patch:Patch):
         for k,v in parameters(node.type,node.parameters,patch.sample_rate).items(): writer.writerow([csv_cell(node.id),csv_cell(node.type),csv_cell(k),v,csv_cell(definitions[node.type]['parameters'][k]['unit'])])
     return Response(out.getvalue(),media_type='text/csv')
 
-@api_router.post('/api/exports',dependencies=[Depends(require_account)])
+@api_router.post('/api/exports')
 def prepare_download(file: UploadFile=File(...),user:dict=Depends(require_api_user)):
     types={'.monpatch':'application/json','.json':'application/json','.wav':'audio/wav',
            '.svg':'image/svg+xml','.png':'image/png','.csv':'text/csv','.html':'text/html'}
@@ -303,7 +303,7 @@ def prepare_download(file: UploadFile=File(...),user:dict=Depends(require_api_us
             downloads.popitem(last=False)
     return {'url':f'/api/exports/{key}','name':name}
 
-@api_router.get('/api/exports/{key}',dependencies=[Depends(require_account)])
+@api_router.get('/api/exports/{key}')
 def download_export(key:str,user:dict=Depends(require_api_user)):
     with lock:
         if key not in downloads or downloads[key][3]!=user["id"]: raise HTTPException(404,'Export expiré ; préparez à nouveau le fichier.')

@@ -14,7 +14,7 @@ def modal_patch(features,fs,duration,count):
     nodes=[]; edges=[]
     for i,p in enumerate(ranked):
         id=f'mode-{i+1}'
-        nodes.append(Block(id=id,type='modal',label=f'Mode {i+1}',parameters={k:p[k] for k in ('frequency','amplitude','phase','tau')}|{'attack':features['attack'],'onset':features['onset']},position={'x':30+250*(i//8),'y':30+(i%8)*115},reason=f'Pic spectral mesuré à {p["frequency"]:.3f} Hz. Décroissance estimée τ={p["tau"]:.3f} s par régression log-amplitude STFT ; phase et amplitude par projection temporelle. R² descriptif : {p["decay_r2"]}.'))
+        nodes.append(Block(id=id,type='modal',label=f'Mode {i+1}',parameters={k:p[k] for k in ('frequency','amplitude','phase','tau')}|{'attack':p.get('attack',features['attack']),'onset':p.get('onset',features['onset'])},position={'x':30+250*(i//8),'y':30+(i%8)*115},reason=f'Pic spectral mesuré à {p["frequency"]:.3f} Hz. Décroissance estimée τ={p["tau"]:.3f} s par régression log-amplitude STFT ; phase et amplitude par projection temporelle. R² descriptif : {p["decay_r2"]}.'))
         edges.append(link(id,'sum'))
     mid=30+min(7,max(0,count-1))*57
     merge_x=330+250*((count-1)//8)

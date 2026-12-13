@@ -55,8 +55,32 @@ def test_high_frequency_fit_and_input_bounds():
     for tol in (-1,float('nan'),2):
         with pytest.raises(ValueError):simplify(p,x,Weights(),tolerance=tol)
     with pytest.raises(ValueError):simplify(p,x[:-1],Weights())
-    p.nodes[0].parameters['onset']=.01
-    with pytest.raises(ValueError,match='communs'):simplify(p,x,Weights())
+    p.nodes[0].parameters.update(onset=.01,attack=.004)
+    p.nodes[1].parameters.update(onset=.02,attack=.015)
+    mixed=render(p);obj=Objective(mixed,p.sample_rate,Weights())
+    fitted=joint_fit(p,mixed,obj,1)
+    assert obj(render(fitted))<=obj(mixed)+1e-12
+    result=simplify(p,mixed,Weights(),tolerance=0,test_shaping=False,test_noise=False)
+    assert result['final']<=result['limit']+1e-12
+    assert result['original']==p.model_dump()
+
+
+def test_modal_patch_keeps_mode_specific_attack_and_onset():
+    from lab.identify import modal_patch
+    features={'partials':[{'frequency':440,'amplitude':.2,'phase':.1,'tau':.3,'attack':.004,'onset':.01,'decay_r2':None},{'frequency':880,'amplitude':.1,'phase':.2,'tau':.2,'attack':.015,'onset':.02,'decay_r2':None}], 'attack':.005,'onset':.0}
+    patch=modal_patch(features,48000,.1,2)
+    modes={n.parameters['frequency']:n.parameters for n in patch.nodes if n.type=='modal'}
+    assert modes[440]['attack']==.004 and modes[440]['onset']==.01
+    assert modes[880]['attack']==.015 and modes[880]['onset']==.02
+
+
+def test_shared_envelope_tau_stays_inside_registry_bounds():
+    from lab.shared_envelopes import share_envelopes
+    p=Patch(duration=.12,nodes=[Block(id=f'm{i}',type='modal',parameters={'frequency':440*(i+1),'amplitude':.2,'tau':30,'attack':.001,'onset':0,'phase':0}) for i in range(3)]+[Block(id='sum',type='sum'),Block(id='out',type='output')],edges=[link(f'm{i}','sum') for i in range(3)]+[link('sum','out')])
+    q=share_envelopes(p,1)
+    assert q is not None
+    validate(q)
+    assert all(.005<=n.parameters['tau']<=30 for n in q.nodes if n.type=='envelope')
 
 
 def test_shaping_score_is_actual_executed_graph():

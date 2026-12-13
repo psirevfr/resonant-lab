@@ -50,7 +50,7 @@ def prepare(destination,network=False):
     allowed=set(CORE)|{'numerical.zip'}|{lock['packages'][name]['file_name'] for name in selected}
     files={name:{'bytes':(destination/name).stat().st_size,'sha256':hashlib.sha256((destination/name).read_bytes()).hexdigest()} for name in sorted(allowed) if (destination/name).is_file()}
     ready=lock is not None and allowed<=set(files) and all(files[lock['packages'][n]['file_name']]['sha256']==lock['packages'][n]['sha256'] for n in selected)
-    manifest={'runtime_version':VERSION,'algorithm_version':'shared-python-v8-workbench','source_sha256':files['numerical.zip']['sha256'],'files':files,'download_bytes':sum(f['bytes'] for f in files.values()),'ready':ready}
+    manifest={'runtime_version':VERSION,'algorithm_version':'shared-python-v9-mode-specific-envelopes','source_sha256':files['numerical.zip']['sha256'],'files':files,'download_bytes':sum(f['bytes'] for f in files.values()),'ready':ready}
     with tempfile.NamedTemporaryFile(dir=destination,mode='w',delete=False) as stream:
         json.dump(manifest,stream,sort_keys=True)
         temp=Path(stream.name)

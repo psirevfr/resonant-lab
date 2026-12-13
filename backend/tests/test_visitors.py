@@ -34,13 +34,17 @@ def test_visitors_can_use_lab_but_sessions_are_private_and_csrf_protected():
     assert second.get(job.json()['result_url']).status_code==404
 
 
-def test_export_endpoints_require_a_real_account():
+def test_guest_exports_work_and_remain_session_private():
     client,_,headers=visitor()
-    patch={'nodes':[{'id':'out','type':'output'}]}
+    patch={'nodes':[{'id':'tone','type':'oscillator'},{'id':'out','type':'output'}],
+           'edges':[{'id':'wire','source':'tone','target':'out'}]}
     for path in ('/api/export/svg','/api/export/csv'):
-        assert client.post(path,json=patch,headers=headers).status_code==401
-    assert client.post('/api/exports',files={'file':('model.json',b'{}','application/json')},headers=headers).status_code==401
-    assert client.get('/api/exports/anything').status_code==401
+        assert client.post(path,json=patch,headers=headers).status_code==200
+    prepared=client.post('/api/exports',files={'file':('model.json',b'{}','application/json')},headers=headers)
+    assert prepared.status_code==200
+    assert client.get(prepared.json()['url']).content==b'{}'
+    second,_,_=visitor()
+    assert second.get(prepared.json()['url']).status_code==404
     assert client.post('/api/account',json={'email':'test@example.invalid','current_password':'test password'},headers=headers).status_code==401
     assert client.post('/api/render',json={'patch':patch},headers=headers).status_code==401
 
@@ -74,7 +78,8 @@ def test_visitor_token_cannot_be_reused_as_account_token():
     client,_,headers=visitor();create_user('visitor')
     client.cookies.set('access_token',client.cookies.get('visitor_token'))
     assert client.get('/api/me').json()['guest']
-    assert client.post('/api/exports',files={'file':('model.json',b'{}')},headers=headers).status_code==401
+    assert client.post('/api/exports',files={'file':('model.json',b'{}')},headers=headers).status_code==200
+    assert client.post('/api/account',json={'email':'test@example.invalid','current_password':'test password'},headers=headers).status_code==401
 
 
 def test_expired_visitor_receives_new_isolated_session():

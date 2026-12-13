@@ -7,7 +7,7 @@ export interface Parameter {default:number;minimum:number;maximum:number;unit:st
 export interface Definition {label:string;category:string;inputs:number;parameters:Record<string,Parameter>;equation:string;description:string;lti:boolean}
 export type Catalog = Record<string,Definition>;
 export interface SignalView {time:number[];wave:number[];envelope_time:number[];envelope:number[];frequency:number[];spectrum:number[];spectrogram:{time:number[];frequency:number[];db:number[][]};peak:number;rms:number;duration:number}
-export interface AudioData {id:string;metadata:{name:string;sample_rate:number;channels:number;duration:number;subtype:string;peak:number;rms:number;frames:number};view:SignalView}
+export interface AudioData {id:string;metadata:{name:string;sample_rate:number;channels:number;duration:number;original_duration?:number;trimmed_start_seconds?:number;subtype:string;peak:number;rms:number;frames:number};view:SignalView}
 export type Weights = {time:number;spectral:number;spectrogram:number;envelope:number;attack:number};
 export type Errors = Weights & {total:number};
 export interface RenderResult {id:string;view:SignalView;reference:SignalView|null;difference:SignalView|null;errors:Errors|null;clipping:boolean;sample_rate:number}

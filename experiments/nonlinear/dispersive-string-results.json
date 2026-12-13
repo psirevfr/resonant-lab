@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "scope": "offline experiment only; no application/frontend/website changes",
+  "date": "2026-12-13",
+  "target": {
+    "file": "piano2.wav",
+    "sha256": "eea0a8d09b0d578cdecbb6c7195550b18e34c87b20a4a479874296d08cdd17ee",
+    "sample_rate": 48000,
+    "duration_seconds": 3.0
+  },
+  "objective": {
+    "implementation": "backend/lab/metrics.py Objective",
+    "weights": {
+      "time": 0.1,
+      "spectral": 0.25,
+      "spectrogram": 0.5,
+      "envelope": 0.15,
+      "attack": 0.25
+    },
+    "interpretation": "same weighted numerical score, not a perceptual metric"
+  },
+  "reference": {
+    "file": "examples/piano2-48-modes-under5-midi-optimized.monpatch",
+    "modal_sine_count": 48,
+    "weighted_error": 0.049566532944458015
+  },
+  "model": "broadband impulse or fixed-seed short noise burst -> 1 or 3 dispersive feedback delay strings -> summed output",
+  "results": [
+    {
+      "strings": 1,
+      "dispersion_allpass": false,
+      "excitation": "impulse",
+      "initial_error": 0.9741886058044263,
+      "final": {
+        "error": 0.968054055356388,
+        "components": {
+          "time": 0.997861641046183,
+          "spectral": 0.9879210352892118,
+          "spectrogram": 0.9645339225416243,
+          "envelope": 0.9453132427060317,
+          "attack": 0.956948794367387,
+          "total": 0.968054055356388
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "iterations": 3,
+        "evaluations": 107,
+        "runtime_seconds": 1.6691022500162944
+      },
+      "parameters": [
+        439.9496791100689,
+        0.9928052813810475,
+        0.3839082820191596
+      ],
+      "topology_blocks": 3
+    },
+    {
+      "strings": 3,
+      "dispersion_allpass": false,
+      "excitation": "impulse",
+      "initial_error": 0.9575776916565548,
+      "final": {
+        "error": 0.9156624665457771,
+        "components": {
+          "time": 0.9860966162892998,
+          "spectral": 0.9532489803132107,
+          "spectrogram": 0.9145287900930091,
+          "envelope": 0.8442983081175441,
+          "attack": 0.8949881408434102,
+          "total": 0.9156624665457771
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": false,
+        "message": "Maximum number of function evaluations has been exceeded.",
+        "iterations": 1,
+        "evaluations": 120,
+        "runtime_seconds": 4.675401833024807
+      },
+      "parameters": [
+        438.5198743388447,
+        0.9010873735453292,
+        0.00013755115118205263,
+        438.9149771391506,
+        0.9671444420693955,
+        0.14188740649501638,
+        441.88158215964535,
+        0.9976872786806404,
+        0.14099313093347618
+      ],
+      "topology_blocks": 6
+    },
+    {
+      "strings": 3,
+      "dispersion_allpass": true,
+      "excitation": "impulse",
+      "initial_error": 0.9678309020597604,
+      "final": {
+        "error": 0.8290762690548771,
+        "components": {
+          "time": 0.9359921255681325,
+          "spectral": 0.8546973069474099,
+          "spectrogram": 0.8314893795802967,
+          "envelope": 0.6800759983656555,
+          "attack": 0.8452628299197359,
+          "total": 0.8290762690548771
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": false,
+        "message": "Maximum number of function evaluations has been exceeded.",
+        "iterations": 0,
+        "evaluations": 120,
+        "runtime_seconds": 4.507518209051341
+      },
+      "parameters": [
+        438.3360675742682,
+        0.9013129306261433,
+        0.4727972506373854,
+        0.11766058856089599,
+        439.89581899080406,
+        0.9832308846124647,
+        0.25340510414877815,
+        0.43108842460374547,
+        442.6291510562768,
+        0.9956948715876419,
+        0.2572257988461891,
+        0.12
+      ],
+      "topology_blocks": 6
+    },
+    {
+      "strings": 1,
+      "dispersion_allpass": false,
+      "excitation": "burst",
+      "initial_error": 0.9881973559576241,
+      "final": {
+        "error": 0.9757759392630415,
+        "components": {
+          "time": 0.9977394350978581,
+          "spectral": 0.98662772516808,
+          "spectrogram": 0.977001811386047,
+          "envelope": 0.9547310397353578,
+          "attack": 0.9663139504946759,
+          "total": 0.9757759392630415
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "iterations": 2,
+        "evaluations": 95,
+        "runtime_seconds": 1.400525250006467
+      },
+      "parameters": [
+        439.94999933961907,
+        0.9814535566673948,
+        0.17270457527008082
+      ],
+      "topology_blocks": 3
+    },
+    {
+      "strings": 3,
+      "dispersion_allpass": false,
+      "excitation": "burst",
+      "initial_error": 0.9627978312258708,
+      "final": {
+        "error": 0.8054816359421462,
+        "components": {
+          "time": 0.9232147718545666,
+          "spectral": 0.8202935373945273,
+          "spectrogram": 0.8041427285805708,
+          "envelope": 0.6620028254638772,
+          "attack": 0.8323415811349089,
+          "total": 0.8054816359421462
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": false,
+        "message": "Maximum number of function evaluations has been exceeded.",
+        "iterations": 1,
+        "evaluations": 120,
+        "runtime_seconds": 4.445994250010699
+      },
+      "parameters": [
+        439.9489274266371,
+        0.9899321837217064,
+        0.8488504552891494,
+        440.1414909339124,
+        0.9817122170609477,
+        0.2769791276751185,
+        443.04892742663714,
+        0.9963626110806074,
+        0.08572808367418057
+      ],
+      "topology_blocks": 6
+    },
+    {
+      "strings": 3,
+      "dispersion_allpass": true,
+      "excitation": "burst",
+      "initial_error": 0.9713077616089741,
+      "final": {
+        "error": 0.8787028165693961,
+        "components": {
+          "time": 0.9590502832258228,
+          "spectral": 0.9007817298787525,
+          "spectrogram": 0.887870202530615,
+          "envelope": 0.7947901930375569,
+          "attack": 0.8564977187941347,
+          "total": 0.8787028165693961
+        }
+      },
+      "solver": {
+        "method": "Powell",
+        "success": false,
+        "message": "Maximum number of function evaluations has been exceeded.",
+        "iterations": 0,
+        "evaluations": 120,
+        "runtime_seconds": 4.4531973749399185
+      },
+      "parameters": [
+        439.94930737733375,
+        0.985906043057991,
+        0.7721536800612958,
+        0.23862821373399673,
+        437.7204451147381,
+        0.9984870693738568,
+        -0.7094104365267401,
+        0.849035205553443,
+        441.09013658310187,
+        0.9733296038683327,
+        -0.1,
+        0.12
+      ],
+      "topology_blocks": 6
+    }
+  ],
+  "limits": [
+    "research-only loop DSP model; current Patch graph cannot represent feedback cycles",
+    "no SPICE or physical BOM validated",
+    "fitted to one recording and one note only",
+    "the noise seed is fixed for reproducibility; physical noise is stochastic"
+  ]
+}

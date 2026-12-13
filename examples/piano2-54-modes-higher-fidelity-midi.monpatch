@@ -1,0 +1,1356 @@
+{
+  "version": 1,
+  "name": "Piano2 · extrait calibré · 54 modes",
+  "sample_rate": 48000,
+  "duration": 3.0,
+  "nodes": [
+    {
+      "id": "mode-1",
+      "type": "modal",
+      "label": "Mode 1 · sinus",
+      "parameters": {
+        "frequency": 438.398136497804,
+        "amplitude": 0.011358061071228765,
+        "phase": 2.481288793207142,
+        "tau": 29.9999999923785,
+        "attack": 0.0013756254000253968,
+        "onset": 0.011185137903468931
+      },
+      "position": {
+        "x": 30.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-2",
+      "type": "modal",
+      "label": "Mode 2 · sinus",
+      "parameters": {
+        "frequency": 439.01448611799304,
+        "amplitude": 0.38975222207592386,
+        "phase": 2.176648607214251,
+        "tau": 0.5199633137125994,
+        "attack": 0.0012896078921741526,
+        "onset": 0.010918590367335989
+      },
+      "position": {
+        "x": 30.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-3",
+      "type": "modal",
+      "label": "Mode 3 · sinus",
+      "parameters": {
+        "frequency": 439.15336348206,
+        "amplitude": 0.21011229453629265,
+        "phase": 0.29089330372844274,
+        "tau": 0.8748708220722158,
+        "attack": 0.0007044166650067649,
+        "onset": 0.011589535077493005
+      },
+      "position": {
+        "x": 30.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-4",
+      "type": "modal",
+      "label": "Mode 4 · sinus",
+      "parameters": {
+        "frequency": 441.59138726301865,
+        "amplitude": 0.03392960845579596,
+        "phase": -0.8412667973851236,
+        "tau": 0.16926755609068678,
+        "attack": 0.00010740371210475941,
+        "onset": 0.011737376541094996
+      },
+      "position": {
+        "x": 30.0,
+        "y": 375.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-5",
+      "type": "modal",
+      "label": "Mode 5 · sinus",
+      "parameters": {
+        "frequency": 872.7932632031703,
+        "amplitude": 0.01206241325044676,
+        "phase": 1.4616532450418072,
+        "tau": 0.0532906311830294,
+        "attack": 0.00010001607206334597,
+        "onset": 0.01059287501444169
+      },
+      "position": {
+        "x": 30.0,
+        "y": 490.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-6",
+      "type": "modal",
+      "label": "Mode 6 · sinus",
+      "parameters": {
+        "frequency": 877.9663031031876,
+        "amplitude": 0.015166469942189634,
+        "phase": -1.2359527618221375,
+        "tau": 0.9477549899650429,
+        "attack": 0.00010000000000395195,
+        "onset": 0.012383738556772102
+      },
+      "position": {
+        "x": 30.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-7",
+      "type": "modal",
+      "label": "Mode 7 · sinus",
+      "parameters": {
+        "frequency": 878.5270951507875,
+        "amplitude": 0.09697655954364919,
+        "phase": 0.7171686202142566,
+        "tau": 0.2176780772871311,
+        "attack": 0.0005907675259660596,
+        "onset": 0.011311035358059822
+      },
+      "position": {
+        "x": 270.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-8",
+      "type": "modal",
+      "label": "Mode 8 · sinus",
+      "parameters": {
+        "frequency": 878.7016856640502,
+        "amplitude": 0.0011397775629731865,
+        "phase": 1.1999065385172143,
+        "tau": 29.999999989796777,
+        "attack": 0.00010000004805316846,
+        "onset": 0.011482300417935049
+      },
+      "position": {
+        "x": 270.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-9",
+      "type": "modal",
+      "label": "Mode 9 · sinus",
+      "parameters": {
+        "frequency": 879.4141929288903,
+        "amplitude": 0.007722329520285538,
+        "phase": -0.22076825026981092,
+        "tau": 0.8581457089704114,
+        "attack": 0.00010000000089559747,
+        "onset": 0.013008010147510997
+      },
+      "position": {
+        "x": 270.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-10",
+      "type": "modal",
+      "label": "Mode 10 · sinus",
+      "parameters": {
+        "frequency": 1318.2498429099437,
+        "amplitude": 0.046853116814936646,
+        "phase": 2.337293660203671,
+        "tau": 0.05437494635244524,
+        "attack": 0.0005413289455138249,
+        "onset": 0.011026888699620084
+      },
+      "position": {
+        "x": 270.0,
+        "y": 375.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-11",
+      "type": "modal",
+      "label": "Mode 11 · sinus",
+      "parameters": {
+        "frequency": 1319.6908487271191,
+        "amplitude": 0.01186075931455538,
+        "phase": 1.6187064733094838,
+        "tau": 0.7436267378765609,
+        "attack": 0.0001000000000072725,
+        "onset": 0.010706407703193359
+      },
+      "position": {
+        "x": 270.0,
+        "y": 490.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-12",
+      "type": "modal",
+      "label": "Mode 12 · sinus",
+      "parameters": {
+        "frequency": 1320.743715030002,
+        "amplitude": 0.0742229919658858,
+        "phase": 1.1590346732479213,
+        "tau": 0.050793288509899816,
+        "attack": 0.0006907178105831978,
+        "onset": 0.011252067064223797
+      },
+      "position": {
+        "x": 270.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-13",
+      "type": "modal",
+      "label": "Mode 13 · sinus",
+      "parameters": {
+        "frequency": 1320.9576447386262,
+        "amplitude": 0.006416655106163863,
+        "phase": 2.026371215614928,
+        "tau": 1.5712976449836789,
+        "attack": 0.00010000002556643766,
+        "onset": 0.013124315698330622
+      },
+      "position": {
+        "x": 510.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-14",
+      "type": "modal",
+      "label": "Mode 14 · sinus",
+      "parameters": {
+        "frequency": 1321.3470436248033,
+        "amplitude": 0.032803583794569414,
+        "phase": 1.8464628925853819,
+        "tau": 0.39520585617944476,
+        "attack": 0.00010000000000677724,
+        "onset": 0.010816635502190012
+      },
+      "position": {
+        "x": 510.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-15",
+      "type": "modal",
+      "label": "Mode 15 · sinus",
+      "parameters": {
+        "frequency": 1764.5949387879546,
+        "amplitude": 0.008776876898508026,
+        "phase": 0.5748895239968073,
+        "tau": 0.4213659485486086,
+        "attack": 0.0027981663540191343,
+        "onset": 0.010306732928657959
+      },
+      "position": {
+        "x": 510.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-16",
+      "type": "modal",
+      "label": "Mode 16 · sinus",
+      "parameters": {
+        "frequency": 1765.4935044558774,
+        "amplitude": 0.0014591932549143129,
+        "phase": -2.4051781371093637,
+        "tau": 1.449016594209506,
+        "attack": 0.0031559184191841732,
+        "onset": 0.0433825796906826
+      },
+      "position": {
+        "x": 510.0,
+        "y": 375.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-17",
+      "type": "modal",
+      "label": "Mode 17 · sinus",
+      "parameters": {
+        "frequency": 1766.5083715154747,
+        "amplitude": 0.017074551299171542,
+        "phase": -2.733549311421171,
+        "tau": 0.371697111383275,
+        "attack": 0.00013473669991001457,
+        "onset": 0.011725877199428218
+      },
+      "position": {
+        "x": 510.0,
+        "y": 490.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-18",
+      "type": "modal",
+      "label": "Mode 18 · sinus",
+      "parameters": {
+        "frequency": 1767.010537470871,
+        "amplitude": 0.0033047181368212075,
+        "phase": 0.9972571878277243,
+        "tau": 0.8004580590530403,
+        "attack": 0.00010000067468869963,
+        "onset": 0.01201213354863116
+      },
+      "position": {
+        "x": 510.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-20",
+      "type": "modal",
+      "label": "Mode 20 · sinus",
+      "parameters": {
+        "frequency": 2214.326447685148,
+        "amplitude": 0.005852370704455136,
+        "phase": -1.4657983411300073,
+        "tau": 0.14802272204871356,
+        "attack": 0.00020000975872788829,
+        "onset": 0.011695111426283428
+      },
+      "position": {
+        "x": 750.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-21",
+      "type": "modal",
+      "label": "Mode 21 · sinus",
+      "parameters": {
+        "frequency": 2215.536481055262,
+        "amplitude": 0.0008646265276005899,
+        "phase": -2.053769702269214,
+        "tau": 0.8803118331278088,
+        "attack": 0.00010536884429187628,
+        "onset": 0.011609801290570699
+      },
+      "position": {
+        "x": 750.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-22",
+      "type": "modal",
+      "label": "Mode 22 · sinus",
+      "parameters": {
+        "frequency": 2216.0925356484745,
+        "amplitude": 0.005543229057747366,
+        "phase": 1.5060875215547394,
+        "tau": 0.3996986638927163,
+        "attack": 0.00010000003011842261,
+        "onset": 0.010888923537674068
+      },
+      "position": {
+        "x": 750.0,
+        "y": 375.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-24",
+      "type": "modal",
+      "label": "Mode 24 · sinus",
+      "parameters": {
+        "frequency": 2221.4855824222177,
+        "amplitude": 0.003333617286061132,
+        "phase": 1.1416995378391803,
+        "tau": 0.0987130394413956,
+        "attack": 0.00010000000000406884,
+        "onset": 0.011747105713465942
+      },
+      "position": {
+        "x": 750.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-25",
+      "type": "modal",
+      "label": "Mode 25 · sinus",
+      "parameters": {
+        "frequency": 2669.7903554710842,
+        "amplitude": 0.012362279584850791,
+        "phase": 1.0813787599730234,
+        "tau": 0.13560738310531045,
+        "attack": 0.015438755972008993,
+        "onset": 0.008983208301055026
+      },
+      "position": {
+        "x": 990.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-26",
+      "type": "modal",
+      "label": "Mode 26 · sinus",
+      "parameters": {
+        "frequency": 2671.6535849484835,
+        "amplitude": 0.008038380557470859,
+        "phase": 1.9563532344901688,
+        "tau": 0.1836157583676205,
+        "attack": 0.0001000062117213942,
+        "onset": 0.011752278362400411
+      },
+      "position": {
+        "x": 990.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-27",
+      "type": "modal",
+      "label": "Mode 27 · sinus",
+      "parameters": {
+        "frequency": 2672.550458056183,
+        "amplitude": 0.0036453475860359396,
+        "phase": -2.209795062169362,
+        "tau": 0.14877933359244047,
+        "attack": 0.01664199441811689,
+        "onset": 0.021364336382324635
+      },
+      "position": {
+        "x": 990.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-30",
+      "type": "modal",
+      "label": "Mode 30 · sinus",
+      "parameters": {
+        "frequency": 3131.515115217668,
+        "amplitude": 0.0056060168911755874,
+        "phase": 2.100223416254779,
+        "tau": 0.1740771022976177,
+        "attack": 0.00010000131705637788,
+        "onset": 0.011539456741770768
+      },
+      "position": {
+        "x": 990.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-31",
+      "type": "modal",
+      "label": "Mode 31 · sinus",
+      "parameters": {
+        "frequency": 3133.635645011841,
+        "amplitude": 0.0015912023939624027,
+        "phase": -2.6859894839104026,
+        "tau": 0.6129400196318585,
+        "attack": 0.0001826372735674589,
+        "onset": 0.011050608811253889
+      },
+      "position": {
+        "x": 1230.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-32",
+      "type": "modal",
+      "label": "Mode 32 · sinus",
+      "parameters": {
+        "frequency": 3134.324815836415,
+        "amplitude": 0.0067341263914414235,
+        "phase": 2.4913696364511453,
+        "tau": 0.2275991083800972,
+        "attack": 0.0001000000013314117,
+        "onset": 0.011602030494221304
+      },
+      "position": {
+        "x": 1230.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-35",
+      "type": "modal",
+      "label": "Mode 35 · sinus",
+      "parameters": {
+        "frequency": 3599.8936386284918,
+        "amplitude": 0.0016284424872616712,
+        "phase": -3.10512374158817,
+        "tau": 0.2660264992674466,
+        "attack": 0.004935082113386258,
+        "onset": 0.01500805623787365
+      },
+      "position": {
+        "x": 1230.0,
+        "y": 490.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-36",
+      "type": "modal",
+      "label": "Mode 36 · sinus",
+      "parameters": {
+        "frequency": 3601.1392957940457,
+        "amplitude": 0.004359824119837847,
+        "phase": 2.1107780635768716,
+        "tau": 0.1904283052171762,
+        "attack": 0.0003260905878041168,
+        "onset": 0.01111741928527289
+      },
+      "position": {
+        "x": 1230.0,
+        "y": 605.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-37",
+      "type": "modal",
+      "label": "Mode 37 · sinus",
+      "parameters": {
+        "frequency": 3601.8563369224207,
+        "amplitude": 0.004348030924680748,
+        "phase": -1.3209216470607377,
+        "tau": 0.22861258709388171,
+        "attack": 0.0002919180997311934,
+        "onset": 0.010617632500756985
+      },
+      "position": {
+        "x": 1470.0,
+        "y": 30.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-38",
+      "type": "modal",
+      "label": "Mode 38 · sinus",
+      "parameters": {
+        "frequency": 3602.858412603896,
+        "amplitude": 0.0029795748120735647,
+        "phase": -2.388998960341071,
+        "tau": 0.4998757891498112,
+        "attack": 0.0002742976991523003,
+        "onset": 0.011739464791860645
+      },
+      "position": {
+        "x": 1470.0,
+        "y": 145.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "mode-39",
+      "type": "modal",
+      "label": "Mode 39 · sinus",
+      "parameters": {
+        "frequency": 3605.092661293715,
+        "amplitude": 0.001792042826027629,
+        "phase": 2.895364004537013,
+        "tau": 0.34958434229242175,
+        "attack": 0.00010057217491603116,
+        "onset": 0.011103070546606836
+      },
+      "position": {
+        "x": 1470.0,
+        "y": 260.0
+      },
+      "reason": "Mode amorti ajusté sur une trajectoire complexe. Jusqu’à 5 composantes proches par groupe permettent des battements et plusieurs décroissances. Pénalité locale 0.0005 par mode ; groupe conservé si SSE relative < 0,35. Isolement supplémentaire : aucun Hz. Les mêmes filtres d’analyse sont appliqués aux mesures et aux fonctions ajustées. Aucune onde enregistrée ni enveloppe échantillonnée n’est rejouée. Attaque commune calibrée : début 0.011354 s, constante 0.000500 s ; fréquences et décroissances libres préservées. Oscillateur explicite ; la phase à t=0 compense le début de son enveloppe."
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "label": "Sortie mono",
+      "parameters": {},
+      "position": {
+        "x": 1960.0,
+        "y": 230.0
+      },
+      "reason": ""
+    },
+    {
+      "id": "impact-noise",
+      "type": "noise",
+      "label": "Impact · bruit blanc",
+      "parameters": {
+        "amplitude": 0.13303636995487952,
+        "seed": 42.0
+      },
+      "position": {
+        "x": 2180.0,
+        "y": 230.0
+      },
+      "reason": "Bruit d’impact candidat ajusté sur le résidu du modèle tonal. Recherche fc∈{800,2500,7000,14000} Hz et τ∈{8,25,70,150} ms ; amplitude mise à l’échelle du RMS résiduel sur 120 ms, puis testée à 25/50/75/100 %. Graine 42 inchangée. Ce bruit ne prétend pas identifier une collision marteau-corde exacte. Coût mesuré 0.133579."
+    },
+    {
+      "id": "impact-hp",
+      "type": "highpass",
+      "label": "Impact · coupe-bas",
+      "parameters": {
+        "fc": 70.23257520853225,
+        "q": 0.6689878439611613
+      },
+      "position": {
+        "x": 2400.0,
+        "y": 230.0
+      },
+      "reason": "Coupe-bas à 80 Hz dans cette famille de candidats : retire la composante très basse fréquence du bruit. Hypothèse de modèle explicite."
+    },
+    {
+      "id": "impact-lp",
+      "type": "lowpass",
+      "label": "Impact · couleur",
+      "parameters": {
+        "fc": 156.348354730238,
+        "q": 0.5469884496488684
+      },
+      "position": {
+        "x": 2620.0,
+        "y": 230.0
+      },
+      "reason": "Bruit d’impact candidat ajusté sur le résidu du modèle tonal. Recherche fc∈{800,2500,7000,14000} Hz et τ∈{8,25,70,150} ms ; amplitude mise à l’échelle du RMS résiduel sur 120 ms, puis testée à 25/50/75/100 %. Graine 42 inchangée. Ce bruit ne prétend pas identifier une collision marteau-corde exacte. Coût mesuré 0.133579."
+    },
+    {
+      "id": "impact-env",
+      "type": "envelope",
+      "label": "Impact · enveloppe",
+      "parameters": {
+        "attack": 0.0007923950788627009,
+        "tau": 0.09463020107231784,
+        "onset": 0.03722618540004911
+      },
+      "position": {
+        "x": 2840.0,
+        "y": 230.0
+      },
+      "reason": "Bruit d’impact candidat ajusté sur le résidu du modèle tonal. Recherche fc∈{800,2500,7000,14000} Hz et τ∈{8,25,70,150} ms ; amplitude mise à l’échelle du RMS résiduel sur 120 ms, puis testée à 25/50/75/100 %. Graine 42 inchangée. Ce bruit ne prétend pas identifier une collision marteau-corde exacte. Coût mesuré 0.133579."
+    },
+    {
+      "id": "body-mode-1",
+      "type": "modal",
+      "label": "Résonance grave 1",
+      "parameters": {
+        "frequency": 83.8366624264699,
+        "amplitude": 0.0647727201663905,
+        "phase": -0.17628619939889154,
+        "tau": 0.12393115293400027,
+        "attack": 0.05024058664717607,
+        "onset": 0.0039606023856038714
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 180.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-2",
+      "type": "modal",
+      "label": "Résonance grave 2",
+      "parameters": {
+        "frequency": 109.04790780818333,
+        "amplitude": 0.0032601952733658963,
+        "phase": 2.0251515449304107,
+        "tau": 1.2441073222503898,
+        "attack": 0.0003777243794729523,
+        "onset": 0.026819016492125702
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 360.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-3",
+      "type": "modal",
+      "label": "Résonance grave 3",
+      "parameters": {
+        "frequency": 21.654291606488588,
+        "amplitude": 0.00912797124071713,
+        "phase": -2.8307858662767265,
+        "tau": 0.36847943815875167,
+        "attack": 0.0828789568740162,
+        "onset": 2.724972438533129e-13
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 540.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mix",
+      "type": "sum",
+      "label": "Somme · résonances graves",
+      "parameters": {},
+      "position": {
+        "x": 1500.0,
+        "y": 0.0
+      },
+      "reason": "Addition des modes piano détaillés et de résonances graves mesurées."
+    },
+    {
+      "id": "body-mode-4",
+      "type": "modal",
+      "label": "Résonance grave 77 Hz",
+      "parameters": {
+        "frequency": 80.99791691636952,
+        "amplitude": 0.013160650437669607,
+        "phase": 1.2511584194034036,
+        "tau": 0.403577259725277,
+        "attack": 0.05288453735081209,
+        "onset": 0.11750021452676948
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 720.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-5",
+      "type": "modal",
+      "label": "Résonance grave 98 Hz",
+      "parameters": {
+        "frequency": 92.93213216500733,
+        "amplitude": 0.2954814094026354,
+        "phase": 0.4100531929865663,
+        "tau": 0.017999255289495045,
+        "attack": 0.11891513596110105,
+        "onset": 0.01853061042566828
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 900.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-6",
+      "type": "modal",
+      "label": "Résonance grave 103 Hz",
+      "parameters": {
+        "frequency": 108.48933323828892,
+        "amplitude": 0.002450400797588531,
+        "phase": 1.9828219388185317,
+        "tau": 1.3872756021100314,
+        "attack": 0.06976973867512752,
+        "onset": 0.05575081642214879
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 1080.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-7",
+      "type": "modal",
+      "label": "Résonance grave 114 Hz",
+      "parameters": {
+        "frequency": 126.99322070416513,
+        "amplitude": 0.004267263687000526,
+        "phase": 1.15877976320999,
+        "tau": 0.17814878797577738,
+        "attack": 0.00010000000009210348,
+        "onset": 0.02716480329529543
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 1260.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-8",
+      "type": "modal",
+      "label": "Résonance grave 185 Hz",
+      "parameters": {
+        "frequency": 187.94687080237796,
+        "amplitude": 0.012114516366487757,
+        "phase": 1.7202353086480608,
+        "tau": 0.065472677448595,
+        "attack": 0.00010000000000043335,
+        "onset": 0.030027711677455615
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 1440.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "body-mode-9",
+      "type": "modal",
+      "label": "Résonance grave 418 Hz",
+      "parameters": {
+        "frequency": 431.91203264425764,
+        "amplitude": 0.006352799151787144,
+        "phase": 0.25267671252808865,
+        "tau": 0.171535600517925,
+        "attack": 0.00010000006075051722,
+        "onset": 0.022431700655294227
+      },
+      "position": {
+        "x": 1200.0,
+        "y": 1620.0
+      },
+      "reason": "Mode grave ajouté après mesure du résidu du WAV ; paramètres ajustés sur cette note uniquement. Ce n’est pas une valeur de composant analogique."
+    },
+    {
+      "id": "residual-string-1",
+      "type": "modal",
+      "label": "Résonance de corde 1",
+      "parameters": {
+        "frequency": 436.9278175280045,
+        "amplitude": 0.007549558746816258,
+        "phase": 2.26089840566458,
+        "tau": 1.8261457407352362,
+        "attack": 0.0001000000000171709,
+        "onset": 0.01389923947189992
+      },
+      "position": {
+        "x": 700.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel choisi par ajustement du signal complet ; utile uniquement sur la note et l’extrait de validation. À revalider avant toute transposition ou réalisation physique."
+    },
+    {
+      "id": "residual-string-2",
+      "type": "modal",
+      "label": "Résonance de corde 2",
+      "parameters": {
+        "frequency": 440.3689509481607,
+        "amplitude": 0.007184753459675573,
+        "phase": -2.881419395931243,
+        "tau": 2.1446460874196176,
+        "attack": 0.0002346246406140909,
+        "onset": 0.013984768208340237
+      },
+      "position": {
+        "x": 700.0,
+        "y": 120.0
+      },
+      "reason": "Mode résiduel choisi par ajustement du signal complet ; utile uniquement sur la note et l’extrait de validation. À revalider avant toute transposition ou réalisation physique."
+    },
+    {
+      "id": "residual-string-3",
+      "type": "modal",
+      "label": "Résonance de corde 3",
+      "parameters": {
+        "frequency": 437.38573358655896,
+        "amplitude": 0.0028340379197293324,
+        "phase": -3.045517048143695,
+        "tau": 1.7481821703179634,
+        "attack": 0.00011495754524528702,
+        "onset": 0.008122650396913102
+      },
+      "position": {
+        "x": 700.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel choisi par ajustement du signal complet ; utile uniquement sur la note et l’extrait de validation. À revalider avant toute transposition ou réalisation physique."
+    },
+    {
+      "id": "residual-string-4",
+      "type": "modal",
+      "label": "Résonance de corde 4",
+      "parameters": {
+        "frequency": 446.2499304370229,
+        "amplitude": 0.06206307235676683,
+        "phase": -0.13024351618830857,
+        "tau": 0.04406272901844547,
+        "attack": 0.11999999998420725,
+        "onset": 0.0035029863059714405
+      },
+      "position": {
+        "x": 700.0,
+        "y": 120.0
+      },
+      "reason": "Mode résiduel choisi par ajustement du signal complet ; utile uniquement sur la note et l’extrait de validation. À revalider avant toute transposition ou réalisation physique."
+    },
+    {
+      "id": "residual-fit-3",
+      "type": "modal",
+      "label": "Résidu ajusté 3",
+      "parameters": {
+        "frequency": 466.55541787275615,
+        "amplitude": 0.004841667469937105,
+        "phase": 2.8396746779198674,
+        "tau": 0.23043125493838992,
+        "attack": 0.0003579579554228248,
+        "onset": 0.005901615759576401
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-fit-14",
+      "type": "modal",
+      "label": "Résidu ajusté 14",
+      "parameters": {
+        "frequency": 209.2397913686085,
+        "amplitude": 0.016176362268433855,
+        "phase": 2.687874327485483,
+        "tau": 0.04808457516068267,
+        "attack": 0.002147401512248928,
+        "onset": 0.014866990618219401
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-fit-17",
+      "type": "modal",
+      "label": "Résidu ajusté 17",
+      "parameters": {
+        "frequency": 436.0730780129278,
+        "amplitude": 0.00648269192628257,
+        "phase": 2.8938630483496532,
+        "tau": 1.5923072855568545,
+        "attack": 0.00010000000000148069,
+        "onset": 0.006926484598693461
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-fit-25",
+      "type": "modal",
+      "label": "Résidu ajusté 25",
+      "parameters": {
+        "frequency": 442.2692997839291,
+        "amplitude": 0.00346302742661867,
+        "phase": 1.437525078685537,
+        "tau": 2.517408883103042,
+        "attack": 0.00010805795517580556,
+        "onset": 0.013800406954697128
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-fit-33",
+      "type": "modal",
+      "label": "Résidu ajusté 33",
+      "parameters": {
+        "frequency": 436.54858804262017,
+        "amplitude": 0.006855039875171424,
+        "phase": 3.0118003265214845,
+        "tau": 0.8587804665807703,
+        "attack": 0.00010000916412084533,
+        "onset": 0.029083369675676145
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-fit-41",
+      "type": "modal",
+      "label": "Résidu ajusté 41",
+      "parameters": {
+        "frequency": 438.05829857789377,
+        "amplitude": 0.002959228480399563,
+        "phase": 2.238211736423185,
+        "tau": 2.5283333798345464,
+        "attack": 0.00010000089175740111,
+        "onset": 0.01604820458406673
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-cont-1",
+      "type": "modal",
+      "label": "Résidu ajusté residual-cont-1",
+      "parameters": {
+        "frequency": 440.86998210352345,
+        "amplitude": 0.004223107598758089,
+        "phase": 2.5297954428432288,
+        "tau": 0.9227136662877877,
+        "attack": 0.00010046087302172903,
+        "onset": 0.028885794401522762
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode résiduel candidat ajusté sur une résonance mesurée dans le résidu. Conservé uniquement si le score complet baisse."
+    },
+    {
+      "id": "residual-extra-15",
+      "type": "modal",
+      "label": "Résidu ajusté · mode additionnel",
+      "parameters": {
+        "frequency": 346.8976649093819,
+        "amplitude": 0.015819758439613373,
+        "phase": 2.8740710010430908,
+        "tau": 0.026845454572906876,
+        "attack": 0.00010000000520116168,
+        "onset": 0.0410124441838011
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "reason": "Mode candidat ajusté sur le résidu du rendu existant ; conservé uniquement si le score global du signal complet baisse."
+    }
+  ],
+  "edges": [
+    {
+      "id": "impact-noise-impact-hp",
+      "source": "impact-noise",
+      "target": "impact-hp"
+    },
+    {
+      "id": "impact-hp-impact-lp",
+      "source": "impact-hp",
+      "target": "impact-lp"
+    },
+    {
+      "id": "impact-lp-impact-env",
+      "source": "impact-lp",
+      "target": "impact-env"
+    },
+    {
+      "id": "body-out",
+      "source": "body-mix",
+      "target": "out"
+    },
+    {
+      "id": "mode-1-body-mix",
+      "source": "mode-1",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-2-body-mix",
+      "source": "mode-2",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-3-body-mix",
+      "source": "mode-3",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-4-body-mix",
+      "source": "mode-4",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-5-body-mix",
+      "source": "mode-5",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-6-body-mix",
+      "source": "mode-6",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-7-body-mix",
+      "source": "mode-7",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-8-body-mix",
+      "source": "mode-8",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-9-body-mix",
+      "source": "mode-9",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-10-body-mix",
+      "source": "mode-10",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-11-body-mix",
+      "source": "mode-11",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-12-body-mix",
+      "source": "mode-12",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-13-body-mix",
+      "source": "mode-13",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-14-body-mix",
+      "source": "mode-14",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-15-body-mix",
+      "source": "mode-15",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-16-body-mix",
+      "source": "mode-16",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-17-body-mix",
+      "source": "mode-17",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-18-body-mix",
+      "source": "mode-18",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-20-body-mix",
+      "source": "mode-20",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-21-body-mix",
+      "source": "mode-21",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-22-body-mix",
+      "source": "mode-22",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-24-body-mix",
+      "source": "mode-24",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-25-body-mix",
+      "source": "mode-25",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-26-body-mix",
+      "source": "mode-26",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-27-body-mix",
+      "source": "mode-27",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-30-body-mix",
+      "source": "mode-30",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-31-body-mix",
+      "source": "mode-31",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-32-body-mix",
+      "source": "mode-32",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-35-body-mix",
+      "source": "mode-35",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-36-body-mix",
+      "source": "mode-36",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-37-body-mix",
+      "source": "mode-37",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-38-body-mix",
+      "source": "mode-38",
+      "target": "body-mix"
+    },
+    {
+      "id": "mode-39-body-mix",
+      "source": "mode-39",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-1-body-mix",
+      "source": "body-mode-1",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-2-body-mix",
+      "source": "body-mode-2",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-3-body-mix",
+      "source": "body-mode-3",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-4-body-mix",
+      "source": "body-mode-4",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-5-body-mix",
+      "source": "body-mode-5",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-6-body-mix",
+      "source": "body-mode-6",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-7-body-mix",
+      "source": "body-mode-7",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-8-body-mix",
+      "source": "body-mode-8",
+      "target": "body-mix"
+    },
+    {
+      "id": "body-mode-9-body-mix",
+      "source": "body-mode-9",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-string-1-body-mix",
+      "source": "residual-string-1",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-string-2-body-mix",
+      "source": "residual-string-2",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-string-3-body-mix",
+      "source": "residual-string-3",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-string-4-body-mix",
+      "source": "residual-string-4",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-3-body-mix",
+      "source": "residual-fit-3",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-14-body-mix",
+      "source": "residual-fit-14",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-17-body-mix",
+      "source": "residual-fit-17",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-25-body-mix",
+      "source": "residual-fit-25",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-33-body-mix",
+      "source": "residual-fit-33",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-fit-41-body-mix",
+      "source": "residual-fit-41",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-cont-1-body-mix",
+      "source": "residual-cont-1",
+      "target": "body-mix"
+    },
+    {
+      "id": "impact-env-body-mix",
+      "source": "impact-env",
+      "target": "body-mix"
+    },
+    {
+      "id": "residual-extra-15-body-mix",
+      "source": "residual-extra-15",
+      "target": "body-mix"
+    }
+  ]
+}

@@ -73,20 +73,28 @@ def analysis_basis(x,fs,modes):
 
 
 def joint_fit(patch,x,objective,down):
-    """Analytic Jacobian for shared-bank least squares, bounded to 45 trials."""
+    """Fit modal frequency, phase, amplitude and decay with per-mode attacks."""
     p=patch.model_copy(deep=True);nodes=[n for n in p.nodes if n.type=='modal'];count=len(nodes)
-    values=[n.parameters for n in nodes];onset=values[0]['onset'];attack=values[0]['attack']
+    if not nodes:return p
+    values=[n.parameters for n in nodes]
+    onsets=np.array([v['onset'] for v in values],dtype=float)
+    attacks=np.array([v['attack'] for v in values],dtype=float)
     target=signal.resample_poly(x,1,down) if down>1 else x
-    t=np.arange(len(target))*down/p.sample_rate;mask=t>=onset+.004;u=t[mask]-onset;target=target[mask]
+    t=np.arange(len(target))*down/p.sample_rate
     if len(target)<count*4:return p
     f=np.array([v['frequency'] for v in values]);amp=np.array([v['amplitude'] for v in values]);phase=np.array([v['phase'] for v in values]);tau=np.array([v['tau'] for v in values])
-    env=-np.expm1(-u[:,None]/attack) if attack>0 else np.ones((len(u),1))
+    u=np.maximum(0,t[:,None]-onsets[None,:])
+    active=t[:,None]>=onsets[None,:]
+    env=np.ones_like(u)
+    positive_attack=attacks>0
+    if np.any(positive_attack):env[:,positive_attack]=-np.expm1(-u[:,positive_attack]/attacks[None,positive_attack])
+    env*=active
     scale=max(np.linalg.norm(target),1e-12)
     def calculate(z,jac=False):
         a,b,df,lt=z.reshape(4,count);decay=np.exp(lt)
-        e=np.exp(-u[:,None]/decay)*env;angle=2*np.pi*u[:,None]*(f+df)
+        e=np.exp(-u/decay[None,:])*env;angle=2*np.pi*u*(f+df)[None,:]
         sn=np.sin(angle);cs=np.cos(angle);terms=e*(a*sn+b*cs)
-        if jac:return np.column_stack((e*sn,e*cs,e*(a*cs-b*sn)*2*np.pi*u[:,None],terms*u[:,None]/decay))/scale
+        if jac:return np.column_stack((e*sn,e*cs,e*(a*cs-b*sn)*2*np.pi*u,terms*u/decay[None,:]))/scale
         return (terms.sum(axis=1)-target)/scale
     low_f=np.maximum(-3,1-f);high_f=np.minimum(3,min(47000,p.sample_rate/2-1e-6)-f)
     init=np.r_[amp*np.cos(phase),amp*np.sin(phase),np.zeros(count),np.log(tau)]
@@ -142,8 +150,6 @@ def validate_simplification(patch,tolerance=.2,preserve_chain=False):
             modes.append(Block(id=node.id,type='modal',parameters={**v,**w,'phase':phase_wrap(v['phase']+2*np.pi*v['frequency']*w['onset'])}))
     if not modes:raise ValueError('La simplification nécessite des oscillateurs avec une enveloppe exponentielle identifiable, ou un modèle modal.')
     for n in modes:n.parameters=parameters(n.type,n.parameters,patch.sample_rate)
-    if any(n.parameters['onset']!=modes[0].parameters['onset'] or n.parameters['attack']!=modes[0].parameters['attack'] for n in modes):
-        raise ValueError('Cette simplification exige un début et une attaque communs aux modes.')
     return folded,modes
 
 

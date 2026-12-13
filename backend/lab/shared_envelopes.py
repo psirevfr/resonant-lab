@@ -26,7 +26,9 @@ def share_envelopes(patch,groups):
             if len(indexes)<3:continue # 2 sources + shared sum/env would save nothing
             cluster=[ordered[i] for i in indexes]
             weights=np.array([n.parameters['amplitude']**2 for n in cluster])+1e-15
-            tau=float(np.exp(np.average(np.log([n.parameters['tau'] for n in cluster]),weights=weights)))
+            # Floating-point roundoff can place exp(mean(log(tau))) a few ulps
+            # outside the registry bounds when every member is at a limit.
+            tau=float(np.clip(np.exp(np.average(np.log([n.parameters['tau'] for n in cluster]),weights=weights)),.005,30.))
             stem=f'shared-{len(p.nodes)}';sid=stem+'-sum';eid=stem+'-env'
             if any(n.id in (sid,eid) for n in p.nodes):continue
             ids={n.id for n in cluster};p.edges=[e for e in p.edges if e.source not in ids]

@@ -1,6 +1,6 @@
 {
   "environment": "Node + Pyodide, pas un navigateur ni un appareil mobile physique",
-  "initialization_ms": 5527.761666,
+  "initialization_ms": 6195.508666999999,
   "tolerances": {
     "wave_max": 1e-7,
     "wave_rms": 1e-7,
@@ -8,13 +8,41 @@
     "objective_abs": 1e-8
   },
   "result": {
-    "wave_max": 4.2696662178043354e-12,
-    "wave_rms": 1.5399131392468336e-12,
+    "adaptive_max": 2.217087624600822e-12,
+    "adaptive_objective_abs": 5.808387625039213e-13,
+    "adaptive_strategy": "adsr",
+    "adaptive_accepted": true,
+    "adaptive_reward_abs": 1.591504705800162e-12,
+    "analysis_cache_hit": true,
+    "harmonic_max": 1.8127166434567243e-12,
+    "harmonic_objective_abs": 5.243870613636852e-12,
+    "harmonic_types": [
+      "sum",
+      "output",
+      "modal",
+      "impulse",
+      "oscillator",
+      "asymmetric_saturation",
+      "lowpass1",
+      "envelope"
+    ],
+    "hybrid_max": 1.3877787807814457e-16,
+    "hybrid_objective_abs": 5.3612633959995356e-17,
+    "hybrid_types": [
+      "modal",
+      "impulse",
+      "sum",
+      "output",
+      "noise",
+      "gain",
+      "highpass",
+      "envelope"
+    ],
+    "wave_max": 4.2695829510774885e-12,
+    "wave_rms": 1.5395403153240674e-12,
     "comb_max": 2.710505431213761e-20,
-    "objective_abs": 2.631228568361621e-14,
+    "objective_abs": 1.3992973446619317e-13,
     "types": [
-      "oscillator",
-      "oscillator",
       "oscillator",
       "oscillator",
       "output",
@@ -22,8 +50,8 @@
       "envelope"
     ],
     "comb_candidates": 2,
-    "algorithm_version": "shared-python-v3-comb",
-    "compute_ms": 10779.206417000001,
+    "algorithm_version": "shared-python-v9-mode-specific-envelopes",
+    "compute_ms": 35777.2365,
     "passed": true
   },
   "versions": {

@@ -12,10 +12,12 @@ class Recording:
     sample_rate: int
     subtype: str
     original: bytes
+    trimmed_start_seconds: float = 0.0
+    original_duration_seconds: float | None = None
     @property
     def mono(self): return self.samples.mean(axis=1)
     def metadata(self):
-        return {'name':self.name,'sample_rate':self.sample_rate,'channels':self.samples.shape[1],'duration':len(self.samples)/self.sample_rate,'subtype':self.subtype,'peak':float(np.max(abs(self.samples))),'rms':float(np.sqrt(np.mean(self.samples**2))),'frames':len(self.samples)}
+        return {'name':self.name,'sample_rate':self.sample_rate,'channels':self.samples.shape[1],'duration':len(self.samples)/self.sample_rate,'original_duration':self.original_duration_seconds or len(self.samples)/self.sample_rate,'trimmed_start_seconds':self.trimmed_start_seconds,'subtype':self.subtype,'peak':float(np.max(abs(self.samples))),'rms':float(np.sqrt(np.mean(self.samples**2))),'frames':len(self.samples)}
 
 def read_wav(data: bytes, name: str, max_samples: int=30_000_000) -> Recording:
     import soundfile as sf
@@ -29,7 +31,17 @@ def read_wav(data: bytes, name: str, max_samples: int=30_000_000) -> Recording:
             x=f.read(frames=f.frames,dtype='float64',always_2d=True); fs=f.samplerate; subtype=f.subtype
     except (sf.LibsndfileError, RuntimeError) as exc: raise ValueError('WAV invalide ou non pris en charge.') from exc
     if not np.isfinite(x).all(): raise ValueError('Le fichier contient des valeurs non finies.')
-    return Recording(name,x,fs,subtype,data)
+    original_duration=len(x)/fs
+    # Trim sustained leading silence below -50 dBFS. Ignore sub-millisecond
+    # zero crossings at a waveform's onset so a normal sine does not lose its
+    # first sample. Keep original bytes untouched for download.
+    threshold=10**(-50/20)
+    audible=np.flatnonzero(np.max(np.abs(x),axis=1)>=threshold)
+    first=int(audible[0]) if len(audible) else 0
+    minimum_silence=max(1,round(.001*fs))
+    if first>=minimum_silence and len(x)-first>=32:x=x[first:]
+    else:first=0
+    return Recording(name,x,fs,subtype,data,first/fs,original_duration)
 
 def wav_bytes(x,fs):
     import soundfile as sf

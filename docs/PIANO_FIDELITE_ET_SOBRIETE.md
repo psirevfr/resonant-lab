@@ -88,3 +88,40 @@ Cette expérience est conservée comme **référence locale** (patchs + métriqu
 - Le budget de recherche a été mesuré sur un Mac local ; aucun gain de temps sur l’e2-micro n’est déduit.
 - La contre-épreuve PCM compare un extrait à sa propre quantification ; elle ne valide pas un montage analogique.
 - Le montage 2D/3D courant propose un Teensy et un codec, mais son dossier signale déjà que la traduction complète des blocs DSP et la validation électrique sont à faire. Les résultats présents ne justifient pas de présenter les filtres suggérés comme montage physique équivalent.
+
+## Affinage sous 5 % et réduction validée
+
+Une nouvelle passe sur **les mêmes 3 secondes mono de `piano2.wav` à 48 kHz**, avec le même objectif et les mêmes poids, a ajusté séparément fréquence, phase, amplitude, décroissance, attaque et départ des modes. Un mode amorti a ensuite été proposé sur le résidu autour de 350 Hz. Les sommateurs en cascade ont été ramenés à un seul sommateur, puis les modes ont été retirés un par un seulement si le rendu complet restait sous 5 %.
+
+| Variante | Modes | Blocs | Préparé MIDI | Erreur pondérée |
+|---|---:|---:|---:|---:|
+| **Compacité prioritaire — retenue** | 48 | 102 | 104 | **4,9784 %** |
+| Fidélité un peu supérieure | 54 | 114 | 116 | 4,9608 % |
+| Ancien candidat à la limite du clavier | 59 | 126 | 128 | 5,9025 % |
+| Ancien candidat haute fidélité non dépliable | 88 | 184 | non | 4,9990 % |
+
+Le modèle à 48 modes est préférable si le critère est le moins de blocs parmi ceux essayés sous 5 %. Les 54 modes réduisent encore l’erreur, au prix de 12 blocs de plus. Le rendu déplié du candidat à 48 modes diffère du rendu modal de **9,28 × 10⁻¹⁴ au maximum**. Les notes MIDI 48, 69 et 81 produisent un signal fini ; cela vérifie le chemin logiciel, pas l’équivalence de timbre sur ces notes.
+
+Le nombre de blocs est le décompte du graphe Resonant : un mode modal devient un oscillateur et une enveloppe lors de la préparation MIDI. Ce n’est ni une nomenclature électronique, ni une estimation de coût ou de consommation électrique.
+
+Le bruit d’impact filtré est conservé : sans cette branche, le score remonte à **5,2009 %**. Retirer le mode individuellement le moins dommageable du candidat à 48 modes donne **5,0153 %** ; l’ablation gloutonne s’arrête donc à 48 modes. Le remplacement de ce mode par un égaliseur a été testé avec Powell, L-BFGS-B et l’évolution différentielle : le meilleur score reste à **5,014 %**, donc cette substitution est rejetée.
+
+Ce résultat est une **référence ajustée à un extrait**, pas un modèle de piano généralisable. Le patch source `resonant.monpatch` a 39 oscillateurs et 85 blocs pour 13,14 % ; le candidat sous 5 % ajoute des modes et n’est donc pas plus sobre que la source brute. Une autre prise estimée à la même fondamentale n’est pas alignée et donne un score très élevé : aucune conclusion de généralisation n’en est tirée. Les patchs et mesures sont conservés dans `examples/piano2-48-modes-under5-midi.monpatch`, `examples/piano2-54-modes-higher-fidelity-midi.monpatch` et `docs/piano2-under5-refinement.json`, sans audio brut.
+
+Aucun apprentissage général n’a été entraîné à partir de cette seule prise. En vocabulaire d’IA, ce sont des **exemples de référence étiquetés** et une optimisation du **coût**, pas un apprentissage par renforcement : il manque des prises indépendantes, des notes et vélocités pour constituer des ensembles d’entraînement/validation/test sans fuite de données. Le patch reste utile comme cas de régression et point de départ local.
+
+## Passe supplémentaire des trois solveurs
+
+Sur le candidat 48 modes, j’ai comparé Powell, L-BFGS-B et l’évolution différentielle sur les mêmes 24 réglages de six modes dominants. Chaque méthode a consommé 144 évaluations ; le plafond a été atteint, donc aucune n’est déclarée convergée. Powell donne le meilleur point observé : **4,95665 %** en 44,0 s au total pour cette passe. Une ablation complète de chacun des 48 modes permet d’en retirer un (`mode-27`) tout en restant sous 5 %.
+
+Le modèle résultant à **47 modes et 100 blocs dépliés** a ensuite été affiné à nouveau avec les trois solveurs. L-BFGS-B donne **4,99245 %** (45,94 s au total, 144 évaluations par méthode). Les 47 ablations unitaires suivantes échouent au seuil ; la meilleure suppression atteindrait 5,0291 %. C’est donc un minimum local par ablation simple, pas une preuve d’optimalité globale. Son rendu MIDI préparé comporte 102 nœuds et diffère du rendu modal de 1,10 × 10⁻¹³ au maximum.
+
+| Candidat | Blocs dépliés | Erreur pondérée | Marge sous 5 % | Choix |
+|---|---:|---:|---:|---|
+| 47 modes | 100 | 4,99245 % | 0,00755 point | Minimum de blocs mesuré, seuil serré |
+| 48 modes | 102 | 4,95665 % | 0,04335 point | Recommandé si une marge numérique supérieure compte davantage |
+| 54 modes | 114 | 4,96075 % | 0,03925 point | Meilleure erreur mesurée dans les bandes présence/aigu parmi ces variantes |
+
+Le 47 modes est le fichier demandé pour rouvrir le montage ; le 48 modes est le choix plus prudent vis-à-vis du seuil. Les quatre bandes et tous les détails des solveurs sont dans `docs/piano2-under5-refinement.json`. Le rapport ne contient toujours pas le WAV brut.
+
+Ces patchs sont des **expériences mémorisées**, pas un modèle général entraîné. Le site ne les réutilise pas automatiquement pour une autre génération. Transformer un patch ajusté à un extrait en modèle de piano transversal demanderait un corpus autorisé couvrant notes, vélocités et prises indépendantes, une séparation entraînement/validation/test, puis un test hors-échantillon. La contribution collective actuelle reste le bandit de stratégies d’enveloppe ; elle n’entraîne pas encore un générateur de paramètres modaux.

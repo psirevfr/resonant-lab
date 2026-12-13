@@ -1,1 +1,1 @@
-export const COMPUTE_VERSION='shared-python-v8-workbench';
+export const COMPUTE_VERSION='shared-python-v9-mode-specific-envelopes';

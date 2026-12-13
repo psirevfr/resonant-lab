@@ -1,6 +1,6 @@
 {
   "environment": "Node + Pyodide, pas un appareil physique",
-  "initialization_ms": 5823.372833,
+  "initialization_ms": 6152.282833,
   "tolerances": {
     "wave_max": 1e-7,
     "wave_rms": 1e-7,
@@ -8,9 +8,9 @@
   },
   "cases": {
     "nonlinear-bank": {
-      "wave_max": 5.270228697895618e-13,
-      "wave_rms": 3.290435909387513e-13,
-      "objective_abs": 8.633375025977236e-13,
+      "wave_max": 2.627342787775433e-13,
+      "wave_rms": 1.6217861267444194e-13,
+      "objective_abs": 2.61484014959469e-13,
       "types": [
         "oscillator",
         "output",
@@ -20,14 +20,14 @@
       ],
       "blocks": 5,
       "generators": 1,
-      "algorithm_version": "shared-python-v2-sobriety",
-      "compute_ms": 26084.220917,
+      "algorithm_version": "shared-python-v9-mode-specific-envelopes",
+      "compute_ms": 26259.320209,
       "passed": true
     },
     "reloaded-shared": {
       "wave_max": 1.6653345369377348e-16,
-      "wave_rms": 6.006595978214674e-17,
-      "objective_abs": 4.030322713543978e-16,
+      "wave_rms": 6.135062527023742e-17,
+      "objective_abs": 4.4204088166181475e-16,
       "types": [
         "oscillator",
         "output",
@@ -37,8 +37,24 @@
       ],
       "blocks": 5,
       "generators": 1,
-      "algorithm_version": "shared-python-v2-sobriety",
-      "compute_ms": 169.7044590000005,
+      "algorithm_version": "shared-python-v9-mode-specific-envelopes",
+      "compute_ms": 114.75733300000138,
+      "passed": true
+    },
+    "mixed-attack-onset": {
+      "wave_max": 5.551115123125783e-17,
+      "wave_rms": 6.0251563504247715e-18,
+      "objective_abs": 1.0699307876655216e-16,
+      "types": [
+        "modal",
+        "modal",
+        "sum",
+        "output"
+      ],
+      "blocks": 6,
+      "generators": 2,
+      "algorithm_version": "shared-python-v9-mode-specific-envelopes",
+      "compute_ms": 152.39841700000034,
       "passed": true
     }
   },
