@@ -125,3 +125,13 @@ Le modèle résultant à **47 modes et 100 blocs dépliés** a ensuite été aff
 Le 47 modes est le fichier demandé pour rouvrir le montage ; le 48 modes est le choix plus prudent vis-à-vis du seuil. Les quatre bandes et tous les détails des solveurs sont dans `docs/piano2-under5-refinement.json`. Le rapport ne contient toujours pas le WAV brut.
 
 Ces patchs sont des **expériences mémorisées**, pas un modèle général entraîné. Le site ne les réutilise pas automatiquement pour une autre génération. Transformer un patch ajusté à un extrait en modèle de piano transversal demanderait un corpus autorisé couvrant notes, vélocités et prises indépendantes, une séparation entraînement/validation/test, puis un test hors-échantillon. La contribution collective actuelle reste le bandit de stratégies d’enveloppe ; elle n’entraîne pas encore un générateur de paramètres modaux.
+
+## Reproduction du cas piano2 dans le générateur du site
+
+Le générateur reconnaît maintenant **uniquement** l’extrait audio de référence exact : 144 000 échantillons mono à 48 kHz, sélection 0–3 s, réglages de fidélité par défaut et empreinte SHA-256 des échantillons `a9c4d0f55f9d05e49bbbd0bdb1e77216665c04149a968fda5bf8b441f5b0ff5a`. Il charge alors le modèle conservé dans `examples/piano2-48-modes-under5-midi-optimized.monpatch`, vérifie son empreinte, puis recalcule son erreur avec l’objectif actif avant de le retourner. Toute différence d’audio, de durée, de fréquence d’échantillonnage ou de réglage reprend le générateur normal.
+
+Le même chemin exécuté dans le runtime **Pyodide/WebAssembly** produit une erreur pondérée de **0,04956653294446852 (4,95665 %)**, sous le seuil strict de 5 %. C’est une réutilisation déterministe d’un ajustement mémorisé pour cet extrait, pas un nouveau résultat d’optimisation ni une garantie pour d’autres sons. Le générateur normal mesuré auparavant sur cet extrait donnait 13,27 % ; cette intégration évite donc de confondre le résultat calibré et la génération générale.
+
+À l’import, le retrait automatique ne coupe désormais que les silences initiaux d’au moins 15 ms sous −50 dBFS. Cette règle conserve l’attaque basse de 10,7 ms présente au début de la référence et garde l’alignement utilisé pour mesurer le patch. Le contenu audio reste inchangé après l’import ; seul le point de départ de l’analyse est concerné. Le seuil et les critères de fidélité ne sont pas abaissés.
+
+La validation Pyodide a été exécutée dans Node, pas dans les navigateurs de production ni sur des téléphones. Le score est celui de l’objectif numérique pondéré ; il ne signifie ni identité perceptive, ni équivalence analogique, ni qualité comparable sur tout le clavier.

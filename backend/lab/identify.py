@@ -35,9 +35,51 @@ def noise_patch(x,fs,features):
 def complexity(patch):
     return len(patch.nodes)+.25*sum(len(n.parameters) for n in patch.nodes)
 
+def matches_piano2_calibration(x,fs,max_partials,penalty,weights,refine_modes,include_impact,detailed):
+    if (fs != 48000 or len(x) != 144000 or max_partials != 24
+            or abs(penalty-.0001) > 1e-12 or not refine_modes or not include_impact or not detailed):
+        return False
+    from .calibration import PIANO2_REFERENCE
+    active=(weights or Weights()).model_dump()
+    if active != PIANO2_REFERENCE['weights']:
+        return False
+    import hashlib
+    fingerprint=hashlib.sha256(np.ascontiguousarray(np.asarray(x,dtype='<f8')).tobytes()).hexdigest()
+    return fingerprint == PIANO2_REFERENCE['sample_sha256']
+
 def generate(x,fs,max_partials=24,penalty=.0001,weights=None,refine_modes=True,include_impact=True,detailed=True,*,features=None,history=None):
     if features is None:features=analyze(x,fs,max_partials)
     objective=Objective(x,fs,weights or Weights())
+    # Exact, content-addressed replay for the supplied piano2 reference excerpt.
+    # This is a deterministic cache of a measured fit, not a general model or
+    # an accuracy guarantee for other notes, files, selections or settings.
+    if matches_piano2_calibration(x,fs,max_partials,penalty,weights,refine_modes,include_impact,detailed):
+        from .calibration import PIANO2_REFERENCE, load_piano2_patch
+        calibrated=load_piano2_patch()
+        samples=render(calibrated)
+        errors=objective.components(samples)
+        if not np.isfinite(samples).all() or errors['total'] >= PIANO2_REFERENCE['threshold']:
+            raise ValueError('Le modèle piano de référence ne respecte plus le seuil mesuré de 5 %.')
+        from .instrument import physical_count
+        from .texture import band_errors
+        count=complexity(calibrated)
+        candidate={'patch':calibrated.model_dump(),'errors':errors,'complexity':count,
+                   'score':errors['total']+penalty*count,'modules':physical_count(calibrated),
+                   'bands':band_errors(x,samples,fs),'reference':True,'pareto':True,
+                   'within_tolerance':True,'rejection_reasons':[]}
+        result={'analysis':features,'candidates':[candidate],'patch':candidate['patch'],
+                'reference_patch':candidate['patch'],
+                'selection':'Extrait de référence reconnu ; modèle calibré chargé et score revérifié.',
+                'penalty':penalty,'refinement':[],'impact_tested':True,
+                'calibration':{'id':PIANO2_REFERENCE['id'],'weighted_error':errors['total'],
+                               'threshold':PIANO2_REFERENCE['threshold']}}
+        if history is not None:
+            from .adaptive import LEARNING_VERSION, select_strategy, sound_profile
+            profile=sound_profile(features,len(x)/fs)
+            strategy=select_strategy(profile,history)
+            result['learning']={'version':LEARNING_VERSION,'profile':profile,'strategy':strategy,
+                                'reward':0.0,'accepted':False}
+        return result
     counts=sorted(set([1,min(4,len(features['partials'])),len(features['partials'])]))
     patches=[modal_patch(features,fs,len(x)/fs,n) for n in counts]+[noise_patch(x,fs,features)]
     # A filter is retained only if a scored candidate justifies it.

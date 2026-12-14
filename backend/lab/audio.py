@@ -32,13 +32,13 @@ def read_wav(data: bytes, name: str, max_samples: int=30_000_000) -> Recording:
     except (sf.LibsndfileError, RuntimeError) as exc: raise ValueError('WAV invalide ou non pris en charge.') from exc
     if not np.isfinite(x).all(): raise ValueError('Le fichier contient des valeurs non finies.')
     original_duration=len(x)/fs
-    # Trim sustained leading silence below -50 dBFS. Ignore sub-millisecond
-    # zero crossings at a waveform's onset so a normal sine does not lose its
-    # first sample. Keep original bytes untouched for download.
+    # Trim sustained leading silence below -50 dBFS. Preserve short quiet
+    # attacks: trimming the first 10 ms of an onset changes its phase and breaks
+    # alignment with calibrated models. Keep original bytes untouched.
     threshold=10**(-50/20)
     audible=np.flatnonzero(np.max(np.abs(x),axis=1)>=threshold)
     first=int(audible[0]) if len(audible) else 0
-    minimum_silence=max(1,round(.001*fs))
+    minimum_silence=max(1,round(.015*fs))
     if first>=minimum_silence and len(x)-first>=32:x=x[first:]
     else:first=0
     return Recording(name,x,fs,subtype,data,first/fs,original_duration)

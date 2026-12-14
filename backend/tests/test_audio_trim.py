@@ -48,3 +48,15 @@ def test_import_preserves_sub_millisecond_waveform_zero_crossing():
 
     assert recording.trimmed_start_seconds==0
     assert len(recording.samples)==len(source)
+
+
+def test_import_preserves_quiet_attack_shorter_than_fifteen_ms():
+    sample_rate=48000
+    quiet=round(.010*sample_rate)
+    source=np.r_[np.full(quiet,.001),np.full(sample_rate-quiet,.01)].astype(np.float64)
+    data=wav(source,sample_rate)
+
+    recording=read_wav(data,'quiet-attack.wav')
+
+    assert recording.trimmed_start_seconds==0
+    assert len(recording.samples)==len(source)

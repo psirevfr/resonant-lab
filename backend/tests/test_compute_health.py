@@ -65,6 +65,7 @@ def test_numerical_bundle_allowlist_excludes_private_modules(tmp_path):
     assert not manifest['ready']
     with zipfile.ZipFile(tmp_path/'numerical.zip') as archive:
         assert 'lab/compute.py' in archive.namelist()
+        assert 'lab/calibrations/piano2-48-modes-under5-midi-optimized.monpatch' in archive.namelist()
         assert not {'lab/auth.py','lab/app.py','lab/worker.py','drive_token.json','.env'}&set(archive.namelist())
 
 
